@@ -3,7 +3,7 @@
 Plugin Name: WP-UserAgent
 Plugin URI: http://kyleabaker.com/goodies/coding/wp-useragent/
 Description: A simple User-Agent detection plugin that lets you easily insert icons and/or textual web browser and operating system details with each comment.
-Version: 1.0.7
+Version: 1.0.8
 Author: Kyle Baker
 Author URI: http://kyleabaker.com/
 //Author: Fernando Briano
@@ -54,6 +54,7 @@ $ua_text_links			= get_option('ua_text_links');
 $ua_show_ua_bool		= get_option('ua_show_ua_bool');
 $ua_hide_unknown_bool	= get_option('ua_hide_unknown_bool');
 $ua_output_location		= get_option('ua_output_location');
+$ua_admin_only_bool		= get_option('ua_admin_only_bool');
 
 // Include our main UA detection functions
 include(WP_PLUGIN_DIR.'/wp-useragent/wp-useragent-detect-device.php');
@@ -292,7 +293,14 @@ add_action('admin_menu', 'add_option_page');
 
 // If the user selected to display output in a standard location
 // and not a custom location then lets add a filter here.
-if($ua_output_location!='custom')
+if($ua_admin_only_bool=='true' && is_admin())
+{
+	if($ua_output_location!='custom')
+	{
+		add_filter('comment_text', 'wp_useragent');
+	}
+}
+else if($ua_admin_only_bool!='true' && $ua_output_location!='custom')
 {
 	add_filter('comment_text', 'wp_useragent');
 }
