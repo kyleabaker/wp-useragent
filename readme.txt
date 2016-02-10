@@ -3,7 +3,7 @@ Contributors: kyleabaker
 Donate Link: http://kyleabaker.com/goodies/coding/wp-useragent/
 Tags: useragent, user-agent, user agent, web, browser, web browser, operating system, platform, os, mac, apple, windows, win, linux, phone
 Requires at least: 2.0
-Tested up to: 4.2.2
+Tested up to: 4.4.2
 Stable tag: 1.0.8
 
 == Description ==
