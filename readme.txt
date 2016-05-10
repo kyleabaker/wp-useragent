@@ -1,10 +1,10 @@
 === WP-UserAgent ===
 Contributors: kyleabaker
-Donate Link: http://kyleabaker.com/goodies/coding/wp-useragent/
+Donate Link: https://www.kyleabaker.com/goodies/coding/wp-useragent/
 Tags: useragent, user-agent, user agent, web, browser, web browser, operating system, platform, os, mac, apple, windows, win, linux, phone
 Requires at least: 2.0
-Tested up to: 4.5
-Stable tag: 1.0.8
+Tested up to: 4.5.2
+Stable tag: 1.0.9
 
 == Description ==
 
@@ -12,7 +12,7 @@ Stable tag: 1.0.8
 
 It uses the comment-&gt;agent property to access the [User-Agent string](http://en.wikipedia.org/wiki/User_agent). Through a series of regular expressions, this plugin is able to detect the operating system and browser which can be integrated in comments or placed in custom places through your template(s).
 
-I’m adding new web browsers and operating systems frequently, as well as updating and optimizing the source code. Your feedback is very important, new features have been added by request, so if there’s something you would like to see in *WP-UserAgent*, [leave a comment](http://kyleabaker.com/goodies/coding/wp-useragent/), and I’ll see what I can do.
+I’m adding new web browsers and operating systems frequently, as well as updating and optimizing the source code. Your feedback is very important, new features have been added by request, so if there’s something you would like to see in *WP-UserAgent*, [leave a comment](https://www.kyleabaker.com/goodies/coding/wp-useragent/), and I’ll see what I can do.
 
 *WP-UserAgent* was written with Geany - [http://www.geany.org/](http://www.geany.org/)
 Images created with The Gimp - [http://www.gimp.org/](http://www.gimp.org/)
@@ -25,14 +25,14 @@ Images created with The Gimp - [http://www.gimp.org/](http://www.gimp.org/)
 
 	* Before the comment text. User's WebBrowser and OS will be displayed before comment text.
 	* After the comment text.User's WebBrowser and OS will be displayed after comment text.
-	* Custom (Advanced). You can specify the location using the useragent_output_custom() function inside the comments loop in your template (Generally in comments.php).
+	* Custom (Advanced). You can specify the location using the wpua_custom_output() function inside the comments loop in your template (Generally in comments.php).
 
 		Example:
 		&lt;?php foreach ($comments as $comment) : ?&gt;
-		<cite>&lt;?php comment_author_link() ?&gt;</cite> &lt;?php useragent_output_custom(); ?&gt; says:
+		<cite>&lt;?php comment_author_link() ?&gt;</cite> &lt;?php wpua_custom_output(); ?&gt; says:
 		&lt;?php comment_text() ?&gt;
 
-	*CAUTION*: If you select "Custom" and don't use &lt;?php useragent_output_custom(); ?&gt; in your template, you won't get the information displayed.
+	*CAUTION*: If you select "Custom" and don't use &lt;?php wpua_custom_output(); ?&gt; in your template, you won't get the information displayed.
 
 Other options include the text to use when displaying the user's web browser and operating system as well as whether or not to show the full User-Agent string.
 
@@ -40,15 +40,15 @@ Other options include the text to use when displaying the user's web browser and
 
 None so far. ;)
 
-If you have any questions, please don't hesitate to ask me! The easiest way to ask me a question, comment or suggest something is to post it in the comments on the [plugin homepage](http://kyleabaker.com/goodies/coding/wp-useragent/).
+If you have any questions, please don't hesitate to ask me! The easiest way to ask me a question, comment or suggest something is to post it in the comments on the [plugin homepage](https://www.kyleabaker.com/goodies/coding/wp-useragent/).
 
 == Screenshots ==
 
-Screenshots are available at the plugin [home page](http://kyleabaker.com/goodies/coding/wp-useragent/).
+Screenshots are available at the plugin [home page](https://www.kyleabaker.com/goodies/coding/wp-useragent/).
 
 == Features ==
 
-* Detects most web browsers and popular operative systems (if you find one missing, please [let me know](http://kyleabaker.com/goodies/coding/wp-useragent/)!)
+* Detects most web browsers and popular operative systems (if you find one missing, please [let me know](https://www.kyleabaker.com/goodies/coding/wp-useragent/)!)
 * Shows web browser and operating system icons, names, and a link to their homepages (this will be customizable in future versions).
 * Shows web browser and operating system in the Admin comments management page (unless you're using “custom” option).
 * Customizable, has its own Options Page where you can change the size of the web browser and operating system icons, where you want it to be displayed, and a few other options.
@@ -65,6 +65,23 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 
 
 == Changelog ==
+
+= v1.0.9 =
+* Fix Windows Phone 8.1 detection ([Support Forum](https://wordpress.org/support/topic/windows-phone-81-is-being-detected-as-iphone-ios-703?replies=1))
+* Fixed Compatibility for the wpDiscuz plugin - WordPress Comments ([Support Thread](https://wordpress.org/support/topic/compatibility-for-the-wpdiscuz-plugin-wordpress-comments?replies=1))
+* WP-UserAgent output is now wrapped by a div with classname "wp-useragent". This should make it much easier for those of you wishing to apply your own CSS to adjust the appearance on your site.
+* Improved settings page with cleaner layout and improved comment preview section.
+* Simplified some option descriptions.
+* Reset default options button now available.
+* Quick links at the top of the page for Plugin Homepage, Support, Changelog and Donate.
+* Removed get_currentuserinfo() call which was deprecated in Wordpress 4.5+
+* Refactored codebase to simplify maintaince of this plugin, general cleanup and reduced duplicate code.
+* DEPRECATED custom output function 'useragent_output_custom()'. Please use 'wpua_custom_output()' instead.
+* Added extra layer of security for escaping user input
+* Updated database schema and migrate settings automatically
+* Updated plugin options to disable autoloading (removes unnecessary memory usage)
+* Added database cleanup on uninstall
+
 
 = v1.0.8 =
 * Added option to display User Agent information in comments only in the Admin Section
@@ -605,10 +622,25 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 
 
 = TO-DO: =
-* Refactor codebase to simplify maintaince of this plugin and reduce duplicate code.
+* Replace png icons with svg for crisp scalable vector graphics
+* Update settings page implementation to remove deprecated unregistered options warning.
+* Investigate adding IP Geolocation/Nationality flags (popular request)
 * New web browsers, devices and operating systems are always welcome.
 
 == Upgrade Notice ==
 
-= v1.0.8 =
-* Added option to display User Agent information in comments only in the Admin Section
+= v1.0.9 =
+* Fix Windows Phone 8.1 detection ([Support Forum](https://wordpress.org/support/topic/windows-phone-81-is-being-detected-as-iphone-ios-703?replies=1))
+* Fixed Compatibility for the wpDiscuz plugin - WordPress Comments ([Support Thread](https://wordpress.org/support/topic/compatibility-for-the-wpdiscuz-plugin-wordpress-comments?replies=1))
+* WP-UserAgent output is now wrapped by a div with classname "wp-useragent". This should make it much easier for those of you wishing to apply your own CSS to adjust the appearance on your site.
+* Improved settings page with cleaner layout and improved comment preview section.
+* Simplified some option descriptions.
+* Reset default options button now available.
+* Quick links at the top of the page for Plugin Homepage, Support, Changelog and Donate.
+* Removed get_currentuserinfo() call which was deprecated in Wordpress 4.5+
+* Refactored codebase to simplify maintaince of this plugin, general cleanup and reduced duplicate code.
+* DEPRECATED custom output function 'useragent_output_custom()'. Please use 'wpua_custom_output()' instead.
+* Added extra layer of security for escaping user input
+* Updated database schema and migrate settings automatically
+* Updated plugin options to disable autoloading (removes unnecessary memory usage)
+* Added database cleanup on uninstall

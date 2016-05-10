@@ -1,16 +1,16 @@
 <?php
 /*
 Plugin Name: WP-UserAgent
-Plugin URI: http://kyleabaker.com/goodies/coding/wp-useragent/
+Plugin URI: https://www.kyleabaker.com/goodies/coding/wp-useragent/
 Description: A simple User-Agent detection plugin that lets you easily insert icons and/or textual web browser and operating system details with each comment.
-Version: 1.0.8
+Version: 1.0.9
 Author: Kyle Baker
-Author URI: http://kyleabaker.com/
+Author URI: https://www.kyleabaker.com/
 //Author: Fernando Briano
 //Author URI: http://picandocodigo.net
 */
 
-/* Copyright 2008-2015  Kyle Baker  (email: kyleabaker@gmail.com)
+/* Copyright 2008-2016  Kyle Baker  (email: kyleabaker@gmail.com)
 	//Copyright 2008  Fernando Briano  (email : transformers.es@gmail.com)
 
 This program is free software; you can redistribute it and/or modify
@@ -28,33 +28,18 @@ along with this program; if not, write to the Free Software
 Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 
+// Security measure
+defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
+
 // Pre-2.6 compatibility
-if(!defined('WP_CONTENT_URL'))
+if (!defined('WP_CONTENT_URL'))
 	define('WP_CONTENT_URL', get_option('siteurl').'/wp-content');
-if(!defined('WP_CONTENT_DIR'))
+if (!defined('WP_CONTENT_DIR'))
 	define('WP_CONTENT_DIR', ABSPATH.'wp-content');
-if(!defined('WP_PLUGIN_URL'))
+if (!defined('WP_PLUGIN_URL'))
 	define('WP_PLUGIN_URL', WP_CONTENT_URL.'/plugins');
-if(!defined('WP_PLUGIN_DIR'))
+if (!defined('WP_PLUGIN_DIR'))
 	define('WP_PLUGIN_DIR', WP_CONTENT_DIR.'/plugins');
-
-// Plugin Options
-$url_img=WP_PLUGIN_URL."/wp-useragent/img/";
-
-$ua_doctype				= get_option('ua_doctype');
-$ua_comment_size		= get_option('ua_comment_size');
-$ua_track_size			= get_option('ua_track_size');
-$ua_show_text			= get_option('ua_show_text');
-$ua_image_style			= get_option('ua_image_style');
-$ua_image_css			= get_option('ua_image_css');
-$ua_text_surfing		= get_option('ua_text_surfing');
-$ua_text_on				= get_option('ua_text_on');
-$ua_text_via			= get_option('ua_text_via');
-$ua_text_links			= get_option('ua_text_links');
-$ua_show_ua_bool		= get_option('ua_show_ua_bool');
-$ua_hide_unknown_bool	= get_option('ua_hide_unknown_bool');
-$ua_output_location		= get_option('ua_output_location');
-$ua_admin_only_bool		= get_option('ua_admin_only_bool');
 
 // Include our main UA detection functions
 include(WP_PLUGIN_DIR.'/wp-useragent/wp-useragent-detect-device.php');
@@ -64,256 +49,348 @@ include(WP_PLUGIN_DIR.'/wp-useragent/wp-useragent-detect-trackback.php');
 include(WP_PLUGIN_DIR.'/wp-useragent/wp-useragent-detect-webbrowser.php');
 include(WP_PLUGIN_DIR.'/wp-useragent/wp-useragent-detect-webbrowser-version.php');
 
-// Image generation function
-function img($code, $type, $title)
+// Plugin Options
+$wpua_img_url = WP_PLUGIN_URL.'/wp-useragent/img/';
+
+$wpua_doctype          = get_option('wpua_doctype');
+$wpua_icon_size        = get_option('wpua_icon_size');
+$wpua_show_text_icons  = get_option('wpua_show_text_icons');
+$wpua_icon_style       = get_option('wpua_icon_style');
+$wpua_icon_style_input = get_option('wpua_icon_style_input');
+$wpua_text_using       = get_option('wpua_text_using');
+$wpua_text_on          = get_option('wpua_text_on');
+$wpua_text_via         = get_option('wpua_text_via');
+$wpua_text_links       = get_option('wpua_text_links');
+$wpua_show_full_ua     = get_option('wpua_show_full_ua');
+$wpua_hide_unknown_ua  = get_option('wpua_hide_unknown_ua');
+$wpua_admin_only       = get_option('wpua_admin_only');
+$wpua_output_location  = get_option('wpua_output_location');
+
+// Migrate settings from previous database schema if necessary
+$wpua_old_output_location = get_option('ua_output_location');
+if (empty($wpua_output_location) && !empty($wpua_old_output_location))
 {
-	global $ua_comment_size, $ua_track_size, $ua_image_style, $ua_image_css, $ua_trackback, $url_img, $ua_doctype;
+	// Attempt to retrieve settings stored using previous schema (transform where needed)
+	$wpua_doctype          = get_option('ua_doctype');
+	$wpua_icon_size        = get_option('ua_comment_size');
+	$wpua_show_text_icons  = (get_option('ua_show_text') === '2') ? 'icons' : ((get_option('ua_show_text') === '3') ? 'text' : 'icons_and_text');
+	$wpua_icon_style       = (get_option('ua_image_style') === '2') ? 'inline' : ((get_option('ua_image_style') === '3') ? 'css' : 'default');
+	$wpua_icon_style_input = get_option('ua_image_css');
+	$wpua_text_using       = get_option('ua_text_surfing');
+	$wpua_text_on          = get_option('ua_text_on');
+	$wpua_text_via         = get_option('ua_text_via');
+	$wpua_text_links       = (get_option('ua_text_links') === '1') ? 'true' : 'false';
+	$wpua_show_full_ua     = get_option('ua_show_ua_bool');
+	$wpua_hide_unknown_ua  = get_option('ua_hide_unknown_bool');
+	$wpua_admin_only       = get_option('ua_admin_only_bool');
+	$wpua_output_location  = get_option('ua_output_location');
 
-	// We need to default icons to size 16 or 24, we'll just use 16.
-	if($ua_comment_size=="")
-	{
-		$ua_comment_size=16;
-	}
-	if($ua_track_size=="")
-	{
-		$ua_track_size=16;
-	}
+	// Add new options and attempt to specify no autoload
+	if ( ! add_option( 'wpua_doctype', $wpua_doctype, '', 'no' ) ) update_option( 'wpua_doctype', $wpua_doctype );
+	if ( ! add_option( 'wpua_icon_size', $wpua_icon_size, '', 'no' ) ) update_option( 'wpua_icon_size', $wpua_icon_size );
+	if ( ! add_option( 'wpua_show_text_icons', $wpua_show_text_icons, '', 'no' ) ) update_option( 'wpua_show_text_icons', $wpua_show_text_icons );
+	if ( ! add_option( 'wpua_icon_style', $wpua_icon_style, '', 'no' ) ) update_option( 'wpua_icon_style', $wpua_icon_style );
+	if ( ! add_option( 'wpua_icon_style_input', $wpua_icon_style_input, '', 'no' ) ) update_option( 'wpua_icon_style_input', $wpua_icon_style_input );
+	if ( ! add_option( 'wpua_text_using', $wpua_text_using, '', 'no' ) ) update_option( 'wpua_text_using', $wpua_text_using );
+	if ( ! add_option( 'wpua_text_on', $wpua_text_on, '', 'no' ) ) update_option( 'wpua_text_on', $wpua_text_on );
+	if ( ! add_option( 'wpua_text_via', $wpua_text_via, '', 'no' ) ) update_option( 'wpua_text_via', $wpua_text_via );
+	if ( ! add_option( 'wpua_text_links', $wpua_text_links, '', 'no' ) ) update_option( 'wpua_text_links', $wpua_text_links );
+	if ( ! add_option( 'wpua_show_full_ua', $wpua_show_full_ua, '', 'no' ) ) update_option( 'wpua_show_full_ua', $wpua_show_full_ua );
+	if ( ! add_option( 'wpua_hide_unknown_ua', $wpua_hide_unknown_ua, '', 'no' ) ) update_option( 'wpua_hide_unknown_ua', $wpua_hide_unknown_ua );
+	if ( ! add_option( 'wpua_admin_only', $wpua_admin_only, '', 'no' ) ) update_option( 'wpua_admin_only', $wpua_admin_only );
+	if ( ! add_option( 'wpua_output_location', $wpua_output_location, '', 'no' ) ) update_option( 'wpua_output_location', $wpua_output_location );
 
-	// Set the style/class for icon appearance...
-	if($ua_image_style=="1")
-	{
-		$img_style="style='border:0px;vertical-align:middle;'";
-	}
-	elseif($ua_image_style=="2")
-	{
-		$img_style="style='".$ua_image_css."'";
-	}
-	elseif($ua_image_style=="3")
-	{
-		$img_style="class='".$ua_image_css."'";
-	}
-
-	// Set the img to display browser/os/device
-	// src=http://blogurl/plugins/plugin-name/size/net-os-device/code.png
-	if($ua_trackback==1)
-	{
-		$img="<img src='".$url_img.$ua_track_size.$type.$code.".png' title='".$title."' ".$img_style." alt='".$title."' height='".$ua_track_size."' width='".$ua_track_size."'";
-	}
-	else
-	{
-		$img="<img src='".$url_img.$ua_comment_size.$type.$code.".png' title='".$title."' ".$img_style." alt='".$title."' height='".$ua_comment_size."' width='".$ua_comment_size."'";
-	}
-
-	// End the img tag following their specified html preference.
-	if($ua_doctype=="html")
-	{
-		$img.=">";
-	}
-	elseif($ua_doctype=="xhtml")
-	{
-		$img.=" />";
-	}
-
-	return $img;
+	// New schema is initialized, ready to purge old schema...
+	delete_option('ua_doctype');
+	delete_option('ua_comment_size');
+	delete_option('ua_track_size');
+	delete_option('ua_show_text');
+	delete_option('ua_image_style');
+	delete_option('ua_image_css');
+	delete_option('ua_text_surfing');
+	delete_option('ua_text_on');
+	delete_option('ua_text_via');
+	delete_option('ua_text_links');
+	delete_option('ua_show_ua_bool');
+	delete_option('ua_hide_unknown_bool');
+	delete_option('ua_admin_only_bool');
+	delete_option('ua_output_location');
 }
 
-// Main function
-function wp_useragent()
+// Set defaults
+if (empty($wpua_doctype)) $wpua_doctype = 'html';
+if (empty($wpua_icon_size)) $wpua_icon_size = '16';
+if (empty($wpua_show_text_icons)) $wpua_show_text_icons = 'icons_and_text';
+if (empty($wpua_icon_style)) $wpua_icon_style = 'default';
+if (empty($wpua_icon_style_input) && (is_null($wpua_icon_style_input) || $wpua_icon_style === 'default')) $wpua_icon_style_input = 'border:0px;vertical-align:middle;';
+if (empty($wpua_text_using) && is_null($wpua_text_using)) $wpua_text_using = '';
+if (empty($wpua_text_on) && is_null($wpua_text_on)) $wpua_text_on = '';
+if (empty($wpua_text_via) && is_null($wpua_text_via)) $wpua_text_via = '';
+if (empty($wpua_text_links)) $wpua_text_links = 'false';
+if (empty($wpua_show_full_ua)) $wpua_show_full_ua = 'true';
+if (empty($wpua_hide_unknown_ua)) $wpua_hide_unknown_ua = 'false';
+if (empty($wpua_admin_only)) $wpua_admin_only = 'false';
+if (empty($wpua_output_location)) $wpua_output_location = 'before';
+
+// Safe escape user entered input
+$wpua_icon_style_input = wpua_str_escape($wpua_icon_style_input);
+$wpua_text_using = wpua_str_escape($wpua_text_using);
+$wpua_text_on = wpua_str_escape($wpua_text_on);
+$wpua_text_via = wpua_str_escape($wpua_text_via);
+
+/**
+ * Escape quotes from user input so options are displayed correctly
+ */
+function wpua_str_escape($str)
 {
-	global $comment, $useragent, $ua_output_location, $ua_trackback;
-
-	// Default tracks to zero.
-	$ua_trackback=0;
-
-	// This grabs the ua and comment details per user.
-	get_currentuserinfo();
-
-	// Where should we display the useragent output?
-	$useragent=wp_strip_all_tags($comment->comment_agent, false);
-	if($ua_output_location=="before")
-	{
-		display_useragent();
-		ua_comment();
-		add_filter('comment_text', 'wp_useragent');
-	}
-	elseif($ua_output_location=="after")
-	{
-		ua_comment();
-		display_useragent();
-		add_filter('comment_text', 'wp_useragent');
-	}
-	elseif($ua_output_location=="custom")
-	{
-		display_useragent();
-	}
+	return esc_attr(htmlspecialchars(wp_strip_all_tags($str, false)));
 }
 
-// Function to form the final String
-function display_useragent()
+/**
+ * Initialized by comment_text hook for each comment.
+ */
+function wpua_useragent()
 {
-	global $comment, $ua_show_text, $ua_text_surfing, $ua_text_on, $ua_text_via, $ua_show_ua_bool, $ua_hide_unknown_bool, $ua_doctype;
+	global $comment, $useragent, $wpua_output_location;
 
-	// Check if the comment is a trackback or a comment
-	if($comment->comment_type=='trackback' || $comment->comment_type=='pingback')
+	// Retrieve user agent string from comment metadata
+	$useragent = wpua_str_escape($comment->comment_agent);
+
+	// Display user agent (before, after, custom), render comment if
+	// needed and re-apply filter for next comment
+	if ($wpua_output_location === 'before')
 	{
-		// We've got a trackback...
-		$trackback=detect_trackback();
-
-		if($ua_show_text=="1" || $ua_show_text=="3")
-		{
-			if($ua_hide_unknown_bool=='true' && strpos($trackback,"Unknown"))
-			{
-				$ua="";
-			}
-			else
-			{
-				$ua="$ua_text_via $trackback";
-			}
-		}
-		elseif($ua_show_text=="2")
-		{
-			if($ua_hide_unknown_bool=='true' && strpos($trackback,"Unknown"))
-			{
-				$ua="";
-			}
-			else
-			{
-				$ua=$trackback;
-			}
-		}
+		wpua_display_useragent();
+		wpua_display_comment();
+		add_filter('comment_text', 'wpua_useragent');
 	}
-	else
+	elseif ($wpua_output_location === 'after')
 	{
-		// We've got a comment...
-		$webbrowser=detect_webbrowser();
-		$platform=detect_platform();
-
-		// Does the user want to display text, icons, or both?
-		if($ua_show_text=="1" || $ua_show_text=="3")
-		{
-			if($ua_hide_unknown_bool=='true' && strpos($webbrowser,"Unknown") && strpos($platform,"Unknown"))
-			{
-				$ua="";
-			}
-			elseif($ua_hide_unknown_bool=='true' && strpos($webbrowser,"Unknown"))
-			{
-				$ua="$ua_text_on $platform";
-			}
-			elseif($ua_hide_unknown_bool=='true' && strpos($platform,"Unknown"))
-			{
-				$ua="$ua_text_surfing $webbrowser";
-			}
-			else
-			{
-				$ua="$ua_text_surfing $webbrowser $ua_text_on $platform";
-			}
-		}
-		elseif($ua_show_text=="2")
-		{
-			if($ua_hide_unknown_bool=='true' && strpos($webbrowser,"Unknown") && strpos($platform,"Unknown"))
-			{
-				$ua="";
-			}
-			elseif($ua_hide_unknown_bool=='true' && strpos($webbrowser,"Unknown"))
-			{
-				$ua=$platform;
-			}
-			elseif($ua_hide_unknown_bool=='true' && strpos($platform,"Unknown"))
-			{
-				$ua=$webbrowser;
-			}
-			else
-			{
-				$ua=$webbrowser.$platform;
-			}
-		}
+		wpua_display_comment();
+		wpua_display_useragent();
+		add_filter('comment_text', 'wpua_useragent');
 	}
-
-	// Does the user want to display the full ua string?
-	if($ua_show_ua_bool=='true')
+	elseif ($wpua_output_location === 'custom')
 	{
-		if(strlen($ua) > 0)
-		{
-			if($ua_doctype=="html")
-			{
-				$ua.="<br>";
-			}
-			elseif($ua_doctype=="xhtml")
-			{
-				$ua.="<br />";
-			}
-		}
-
-		// Attach the full ua string to the output.
-		$ua.="<small>".htmlspecialchars(wp_strip_all_tags($comment->comment_agent, false))."</small>";
-	}
-
-	// The following conditional will hopefully prevent a problem where
-	// the echo statement will interrupt redirects from the comment page.
-	if(empty($_POST['comment_post_ID']))
-	{
-		echo $ua;
+		wpua_display_useragent();
 	}
 }
 
-// Custom function for displaying the output in non-standard locations.
-function useragent_output_custom(){
-	global $ua_output_location, $useragent, $comment;
-
-	if($ua_output_location=="custom")
-	{
-		get_currentuserinfo();
-		$useragent=wp_strip_all_tags($comment->comment_agent, false);
-		display_useragent();
-	}
-}
-
-// Util functions for filters and stuff.
-function ua_comment()
+/**
+ * Print user comment now
+ */
+function wpua_display_comment()
 {
 	global $comment;
 
-	remove_filter('comment_text', 'wp_useragent');
+	remove_filter('comment_text', 'wpua_useragent');
 	apply_filters('get_comment_text', $comment->comment_content);
 
 	// The following conditional will hopefully prevent a problem where
 	// the echo statement will interrupt redirects from the comment page.
-	if(empty($_POST['comment_post_ID']))
+	if (empty($_POST['comment_post_ID']))
 	{
 		echo apply_filters('comment_text', $comment->comment_content);
 	}
 }
 
-// Add a link to our Options page for Admin users.
-function add_option_page()
+/**
+ * DEPRECATED: Please use wpua_custom_output() instead
+ * Deprecated in v1.0.9. Will be removed in a future release.
+ */
+function useragent_output_custom()
 {
-	add_options_page('WP-UserAgent', 'WP-UserAgent', 'manage_options','wp-useragent/wp-useragent-options.php');
+	wpua_custom_output();
 }
-add_action('admin_menu', 'add_option_page');
+
+/**
+ * Custom function for displaying the output in non-standard locations. Can
+ * be used to display user agent in a custom area of user's template.
+ */
+function wpua_custom_output()
+{
+	global $wpua_output_location, $useragent, $comment;
+
+	if ($wpua_output_location === 'custom')
+	{
+		$useragent = wpua_str_escape($comment->comment_agent);
+		wpua_display_useragent();
+	}
+}
+
+/**
+ * Generates html markup for final user agent output
+ */
+function wpua_display_useragent()
+{
+	global $comment, $wpua_show_text_icons, $wpua_text_using, $wpua_text_on, $wpua_text_via, $wpua_show_full_ua, $wpua_hide_unknown_ua, $wpua_doctype;
+
+	// Check if the comment is a trackback or a comment
+	$wpua_useragent = '';
+	if ($comment->comment_type === 'trackback' || $comment->comment_type === 'pingback')
+	{
+		// We've got a trackback...
+		$trackback = wpua_detect_trackback();
+
+		// Should unknown trackbacks be filtered? Display text, icons, or both?
+		if ($wpua_hide_unknown_ua !== 'true' || !strpos($trackback,'Unknown'))
+		{
+			$wpua_useragent = ($wpua_show_text_icons === 'icons_and_text' || $wpua_show_text_icons === 'text') ? "$wpua_text_via $trackback" : $trackback;
+		}
+	}
+	else
+	{
+		// We've got a comment...
+		$webbrowser = wpua_detect_webbrowser();
+		$platform = wpua_detect_platform();
+
+		// Should unknown browsers/platforms be filtered? Display text, icons, or both?
+		if ($wpua_hide_unknown_ua === 'true' && strpos($webbrowser,'Unknown') && strpos($platform,'Unknown'))
+		{
+			// Leave the useragent empty since web browser and platform were unknown and option to hide unknowns is enabled.
+		}
+		elseif ($wpua_hide_unknown_ua === 'true' && strpos($webbrowser,'Unknown'))
+		{
+			// Web browser was unknown and option to hide unknowns is enabled, only return the platform.
+			$wpua_useragent = ($wpua_show_text_icons === 'icons_and_text' || $wpua_show_text_icons === 'text') ? "$wpua_text_on $platform" : $platform;
+		}
+		elseif ($wpua_hide_unknown_ua === 'true' && strpos($platform,'Unknown'))
+		{
+			// Platform was unknown and option to hide unknowns is enabled, only return the web browser.
+			$wpua_useragent = ($wpua_show_text_icons === 'icons_and_text' || $wpua_show_text_icons === 'text') ? "$wpua_text_using $webbrowser" : $webbrowser;
+		}
+		else
+		{
+			$wpua_useragent = ($wpua_show_text_icons === 'icons_and_text' || $wpua_show_text_icons === 'text') ? "$wpua_text_using $webbrowser $wpua_text_on $platform" : $webbrowser.$platform;
+		}
+	}
+
+	// Does the user want to display the full useragent string?
+	if ($wpua_show_full_ua === 'true')
+	{
+		// Attach the full ua string to the output.
+		$br = (strlen($wpua_useragent) > 0) ? (($wpua_doctype === 'html') ? '<br>' : '<br />') : '';
+		$wpua_useragent .= "$br<small>".wpua_str_escape($comment->comment_agent)."</small>";
+	}
+
+	// Wrap WP-UserAgent output in div
+	$wpua_useragent = "<div class='wp-useragent'>$wpua_useragent</div>";
+
+	// The following conditional will hopefully prevent a problem where
+	// the echo statement will interrupt redirects from the comment page.
+	if (empty($_POST['comment_post_ID'])) echo $wpua_useragent;
+}
+
+/**
+ * Return icon and/or text
+ */
+function wpua_get_icon_text($link, $title, $code, $type)
+{
+	$icon = wpua_get_icon($title, $code, $type);
+	$text = wpua_get_text($link, $title);
+
+	return "$icon $text";
+}
+
+/**
+ * Generates html markup for <img> tags
+ */
+function wpua_get_icon($title, $code, $type)
+{
+	global $wpua_show_text_icons, $wpua_icon_size, $wpua_icon_style, $wpua_icon_style_input, $wpua_img_url, $wpua_doctype;
+
+	if ($wpua_show_text_icons === 'icons_and_text' || $wpua_show_text_icons === 'icons')
+	{
+		// Generate image class or style (most commonly using default style)
+		$img_style = ($wpua_icon_style === 'css') ? 'class="'.$wpua_icon_style_input.'"' : 'style="'.$wpua_icon_style_input.'"';
+
+		// Set the img to display browser/os/device. Ex. http://blogurl/plugins/plugin-name/size/net-os-device/code.png
+		$img_src = $wpua_img_url.$wpua_icon_size.$type.$code.'.png';
+
+		// Select the correct closing tag based on doctype
+		$img_close = ($wpua_doctype === 'html') ? '' : ' /';
+
+		return "<img src='$img_src' title='$title' $img_style alt='$title' height='$wpua_icon_size' width='$wpua_icon_size'$img_close>";
+	}
+
+	return '';
+}
+
+/**
+ * Generates html markup for link <a> tags or returns title if links are disabled
+ */
+function wpua_get_text($link, $title)
+{
+	global $wpua_show_text_icons, $wpua_text_links;
+
+	if ( ($wpua_show_text_icons === 'icons_and_text' || $wpua_show_text_icons === 'text') && $wpua_text_links === 'true' && $title !== 'Unknown')
+	{
+		return "<a href='$link' title='$title' rel='nofollow'>$title</a>";
+	}
+	elseif ($wpua_show_text_icons === 'icons_and_text' || $wpua_show_text_icons === 'text')
+	{
+		return $title;
+	}
+
+	return '';
+}
+
+/**
+ * Add a link to our Options page for Admin users.
+ */
+add_action('admin_menu', 'wpua_add_option_page');
+function wpua_add_option_page()
+{
+	add_options_page('WP-UserAgent', 'WP-UserAgent', 'manage_options', 'wp-useragent/wp-useragent-options.php');
+}
+
+/**
+ * Add quick links to plugins page
+ */
+$plugin_basename = plugin_basename(__FILE__);
+add_filter("plugin_action_links_$plugin_basename", 'wpua_add_action_links' );
+function wpua_add_action_links( $links )
+{
+	// Add a link to this plugin's 'Settings' page
+	$settings_link = '<a href="options-general.php?page=wp-useragent/wp-useragent-options.php">Settings</a>';
+	array_unshift($links, $settings_link);
+	return $links;
+}
 
 // If the user selected to display output in a standard location
 // and not a custom location then lets add a filter here.
-if($ua_admin_only_bool=='true' && is_admin())
+if ($wpua_admin_only === 'true' && is_admin())
 {
-	if($ua_output_location!='custom')
+	if ($wpua_output_location !== 'custom')
 	{
-		add_filter('comment_text', 'wp_useragent');
+		add_filter('comment_text', 'wpua_useragent');
 	}
 }
-else if($ua_admin_only_bool!='true' && $ua_output_location!='custom')
+elseif ($wpua_admin_only !== 'true' && $wpua_output_location !== 'custom')
 {
-	add_filter('comment_text', 'wp_useragent');
+	add_filter('comment_text', 'wpua_useragent');
 }
 
-// Add quick links to plugins page
-$plugin=plugin_basename(__FILE__);
-add_filter("plugin_action_links_$plugin", 'my_plugin_actlinks' );
-function my_plugin_actlinks( $links )
+/**
+ * Add activation hook to create necessary db options with autoload disabled
+ */
+register_activation_hook( __FILE__, 'wpua_activation' );
+function wpua_activation()
 {
-	// Add a link to this plugin's settings page
-	$settings_link='<a href="options-general.php?page=wp-useragent/wp-useragent-options.php">Settings</a>';
-	array_unshift( $links, $settings_link );
-	return $links;
+	// Add new options and attempt to specify no autoload
+	if ( ! add_option( 'wpua_doctype', '', '', 'no' ) ) update_option( 'wpua_doctype', '' );
+	if ( ! add_option( 'wpua_icon_size', '', '', 'no' ) ) update_option( 'wpua_icon_size', '' );
+	if ( ! add_option( 'wpua_show_text_icons', '', '', 'no' ) ) update_option( 'wpua_show_text_icons', '' );
+	if ( ! add_option( 'wpua_icon_style', '', '', 'no' ) ) update_option( 'wpua_icon_style', '' );
+	if ( ! add_option( 'wpua_icon_style_input', '', '', 'no' ) ) update_option( 'wpua_icon_style_input', '' );
+	if ( ! add_option( 'wpua_text_using', '', '', 'no' ) ) update_option( 'wpua_text_using', '' );
+	if ( ! add_option( 'wpua_text_on', '', '', 'no' ) ) update_option( 'wpua_text_on', '' );
+	if ( ! add_option( 'wpua_text_via', '', '', 'no' ) ) update_option( 'wpua_text_via', '' );
+	if ( ! add_option( 'wpua_text_links', '', '', 'no' ) ) update_option( 'wpua_text_links', '' );
+	if ( ! add_option( 'wpua_show_full_ua', '', '', 'no' ) ) update_option( 'wpua_show_full_ua', '' );
+	if ( ! add_option( 'wpua_hide_unknown_ua', '', '', 'no' ) ) update_option( 'wpua_hide_unknown_ua', '' );
+	if ( ! add_option( 'wpua_admin_only', '', '', 'no' ) ) update_option( 'wpua_admin_only', '' );
+	if ( ! add_option( 'wpua_output_location', '', '', 'no' ) ) update_option( 'wpua_output_location', '' );
 }
 
 ?>
