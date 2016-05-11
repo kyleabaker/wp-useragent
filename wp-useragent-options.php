@@ -178,10 +178,11 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 		?>
 		<h2>WP-UserAgent</h2>
 		<p>
-			<a href="https://www.kyleabaker.com/goodies/coding/wp-useragent/" target="_blank" class="button">Plugin Homepage</a>
-			<a href="https://wordpress.org/support/plugin/wp-useragent" target="_blank" class="button">Support</a>
-			<a href="https://wordpress.org/plugins/wp-useragent/changelog/" target="_blank" class="button">Changelog</a>
-			<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=kyleabaker@gmail.com&item_name=Wordpress%20Plugin%20(WP-UserAgent)&no_shipping=1&no_note=1&tax=0&currency_code=USD&bn=PP%2dDonationsBF&charset=UTF%2d8&lc=US" target="_blank" class="button" title="Donate to Kyle Baker (kyleabaker.com) for this plugin via PayPal">Donate</a>
+			<a href="https://www.kyleabaker.com/goodies/coding/wp-useragent/" target="_blank" class="button"><?php _e('Plugin Homepage', 'wp-useragent'); ?></a>
+			<a href="https://wordpress.org/support/plugin/wp-useragent" target="_blank" class="button"><?php _e('Support', 'wp-useragent'); ?></a>
+			<a href="https://wordpress.org/plugins/wp-useragent/changelog/" target="_blank" class="button"><?php _e('Changelog', 'wp-useragent'); ?></a>
+			<a href="https://translate.wordpress.org/projects/wp-plugins/wp-useragent" target="_blank" class="button"><?php _e('Translate', 'wp-useragent'); ?></a>
+			<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=3S4Q4FH7BH9EG&item_name=Wordpress%20Plugin%20(WP-UserAgent)&no_shipping=1&no_note=1&tax=0&currency_code=USD&bn=PP%2dDonationsBF&charset=UTF%2d8&lc=US" target="_blank" class="button" title="<?php _e('Donate to Kyle Baker (kyleabaker.com) for this plugin via PayPal', 'wp-useragent'); ?>"><?php _e('Donate', 'wp-useragent'); ?></a>
 		</p>
 		<div id="poststuff" class="metabox-holder">
 			<div id="post-body-content">
@@ -189,25 +190,23 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 					<!-- Markup Document Type -->
 					<div class="postbox">
 						<button type="button" class="handlediv button-link" aria-expanded="true">
-							<span class="screen-reader-text">Toggle panel: Markup Document Type</span><span class="toggle-indicator" aria-hidden="true"></span>
+							<span class="screen-reader-text"><?php _e('Toggle panel', 'wp-useragent'); ?>: <?php _e('Markup Document Type', 'wp-useragent'); ?></span><span class="toggle-indicator" aria-hidden="true"></span>
 						</button>
-						<h3 class="hndle"><span>Markup Document Type</span></h3>
+						<h3 class="hndle"><span><?php _e('Markup Document Type', 'wp-useragent'); ?></span></h3>
 						<div class="inside">
-							<p class="description">This optional will not affect the way this plugin appears on your site. However, you may use this setting to control the markup that this plugin
-							generates to match the <a href="http://www.w3schools.com/tags/tag_DOCTYPE.asp" target="_blank">DocType</a> your template is using. This is useful when
-							you need to ensure your site contains only valid HTML/XHTML. To verify the markup, you may validate any page on your site using
-							<a href="https://validator.w3.org/" target="_blank">W3.org's Markup Validation Service</a> then you can specify the DocType here.</p>
+							<p class="description"><?php _e('This option will not affect the way this plugin appears on your site. However, you may use this setting to control the markup that this plugin generates to match the DocType your template is using. Learn more', 'wp-useragent'); ?>: <a href="http://www.w3schools.com/tags/tag_DOCTYPE.asp" target="_blank"><?php _e('DocType', 'wp-useragent'); ?></a>.
+							<?php _e('This is useful when you need to ensure your site contains only valid HTML/XHTML. To verify the markup, you may validate any page on your site using W3.org\'s Markup Validation Service. When you\'re done just specify the DocType here. Use the validation service', 'wp-useragent'); ?>: <a href="https://validator.w3.org/" target="_blank"><?php _e('W3.org Markup Validation Service', 'wp-useragent'); ?></a>.</p>
 
 							<table class="form-table">
 								<tbody>
 									<tr>
-										<th>DocType</th>
+										<th><?php _e('DocType', 'wp-useragent'); ?></th>
 										<td>
 											<select id="wpua_doctype" name="wpua_doctype">
-												<option value="html" <?php if ($wpua_doctype === 'html') echo 'selected="selected"'; ?>>html</option>
-												<option value="xhtml" <?php if ($wpua_doctype === 'xhtml') echo 'selected="selected"'; ?>>xhtml</option>
+												<option value="html" <?php if ($wpua_doctype === 'html') echo 'selected="selected"'; ?>><?php _e('html', 'wp-useragent'); ?></option>
+												<option value="xhtml" <?php if ($wpua_doctype === 'xhtml') echo 'selected="selected"'; ?>><?php _e('xhtml', 'wp-useragent'); ?></option>
 											</select>
-											<p class="description">Default type and most common is <code>HTML</code>.</p>
+											<p class="description"><?php _e('The default and most common document type is', 'wp-useragent'); ?>: <code><?php _e('html', 'wp-useragent'); ?></code>.</p>
 										</td>
 									</tr>
 								</tbody>
@@ -218,48 +217,48 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 					<!-- User Agent icons -->
 					<div class="postbox">
 						<button type="button" class="handlediv button-link" aria-expanded="true">
-							<span class="screen-reader-text">Toggle panel: User Agent icons</span><span class="toggle-indicator" aria-hidden="true"></span>
+							<span class="screen-reader-text"><?php _e('Toggle panel', 'wp-useragent'); ?>: <?php _e('User Agent icons', 'wp-useragent'); ?></span><span class="toggle-indicator" aria-hidden="true"></span>
 						</button>
-						<h3 class="hndle"><span>User Agent icons</span></h3>
+						<h3 class="hndle"><span><?php _e('User Agent icons', 'wp-useragent'); ?></span></h3>
 						<div class="inside">
-							<p class="description">Change the size of the icons as well as whether or not you wish to display text with the icons.</p>
+							<p class="description"><?php _e('Change the size of the icons as well as whether or not you wish to display text with the icons.', 'wp-useragent'); ?></p>
 
 							<table class="form-table">
 								<tbody>
 									<tr>
-										<th>Icon size:</th>
+										<th><?php _e('Icon size', 'wp-useragent'); ?>:</th>
 										<td>
 											<select id="wpua_icon_size" name="wpua_icon_size">
-												<option value="16" <?php if ($wpua_icon_size === '16') echo 'selected="selected"'; ?>>16</option>
-												<option value="24" <?php if ($wpua_icon_size === '24') echo 'selected="selected"'; ?>>24</option>
-											</select> pixels
+												<option value="16" <?php if ($wpua_icon_size === '16') echo 'selected="selected"'; ?>><?php _e('16', 'wp-useragent'); ?></option>
+												<option value="24" <?php if ($wpua_icon_size === '24') echo 'selected="selected"'; ?>><?php _e('24', 'wp-useragent'); ?></option>
+											</select> <?php _e('pixels', 'wp-useragent'); ?>
 										</td>
 									</tr>
 									<tr>
-										<th>Icons and/or text:</th>
+										<th><?php _e('Icons and/or text', 'wp-useragent'); ?>:</th>
 										<td>
 											<select id="wpua_show_text_icons" name="wpua_show_text_icons">
-												<option value="icons_and_text" <?php if ($wpua_show_text_icons === 'icons_and_text') echo 'selected="selected"'; ?>>Icons and text</option>
-												<option value="icons" <?php if ($wpua_show_text_icons === 'icons') echo 'selected="selected"'; ?>>Icons only</option>
-												<option value="text" <?php if ($wpua_show_text_icons === 'text') echo 'selected="selected"'; ?>>Text only</option>
+												<option value="icons_and_text" <?php if ($wpua_show_text_icons === 'icons_and_text') echo 'selected="selected"'; ?>><?php _e('Icons and text', 'wp-useragent'); ?></option>
+												<option value="icons" <?php if ($wpua_show_text_icons === 'icons') echo 'selected="selected"'; ?>><?php _e('Icons only', 'wp-useragent'); ?></option>
+												<option value="text" <?php if ($wpua_show_text_icons === 'text') echo 'selected="selected"'; ?>><?php _e('Text only', 'wp-useragent'); ?></option>
 											</select>
 										</td>
 									</tr>
 									<tr>
-										<th>Inline style or class for images:</th>
+										<th><?php _e('Inline style or class for images', 'wp-useragent'); ?>:</th>
 										<td>
 											<select id="wpua_icon_style" name="wpua_icon_style">
-												<option value="default" <?php if ($wpua_icon_style === 'default') echo 'selected="selected"'; ?>>Default</option>
-												<option value="inline" <?php if ($wpua_icon_style === 'inline') echo 'selected="selected"'; ?>>Inline Style</option>
-												<option value="css" <?php if ($wpua_icon_style === 'css') echo 'selected="selected"'; ?>>Class</option>
+												<option value="default" <?php if ($wpua_icon_style === 'default') echo 'selected="selected"'; ?>><?php _e('Default', 'wp-useragent'); ?></option>
+												<option value="inline" <?php if ($wpua_icon_style === 'inline') echo 'selected="selected"'; ?>><?php _e('Inline Style', 'wp-useragent'); ?></option>
+												<option value="css" <?php if ($wpua_icon_style === 'css') echo 'selected="selected"'; ?>><?php _e('Class', 'wp-useragent'); ?></option>
 											</select>
 
-											<p class="description">If you're not sure what this is, please leave it as &quot;Default&quot; which applies a no-border style.<br />
-												Comment Preview below does not reflect this change.</p>
+											<p class="description"><?php _e('If you\'re not sure what this is, please leave it as &quot;Default&quot; which applies a no-border style.', 'wp-useragent'); ?><br />
+												<?php _e('Comment Preview below does not reflect this change.', 'wp-useragent'); ?></p>
 
 											<input type="text" id="wpua_icon_style_input" name="wpua_icon_style_input" value="<?php echo $wpua_icon_style_input; ?>" class="hidden" />
-											<p id="wpua_icon_style_css" class="description hidden">CSS class name(s). Example: &lt;img src=&quot;...&quot; class=&quot;<code>wpua-img</code>&quot;&gt;</p>
-											<p id="wpua_icon_style_inline" class="description hidden">Inline style(s). Example: &lt;img src=&quot;...&quot; style=&quot;<code>border: 1px solid #000;margin-left: 3px;</code>&quot;&gt;</p>
+											<p id="wpua_icon_style_css" class="description hidden"><?php _e('CSS class name(s). Example', 'wp-useragent'); ?>: &lt;img src=&quot;...&quot; class=&quot;<code>wpua-img</code>&quot;&gt;</p>
+											<p id="wpua_icon_style_inline" class="description hidden"><?php _e('Inline style(s). Example', 'wp-useragent'); ?>: &lt;img src=&quot;...&quot; style=&quot;<code>border: 1px solid #000;margin-left: 3px;</code>&quot;&gt;</p>
 										</td>
 									</tr>
 								</tbody>
@@ -270,59 +269,57 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 					<!-- Display text -->
 					<div class="postbox">
 						<button type="button" class="handlediv button-link" aria-expanded="true">
-							<span class="screen-reader-text">Toggle panel: Display text</span><span class="toggle-indicator" aria-hidden="true"></span>
+							<span class="screen-reader-text"><?php _e('Toggle panel', 'wp-useragent'); ?>: <?php _e('Display text', 'wp-useragent'); ?></span><span class="toggle-indicator" aria-hidden="true"></span>
 						</button>
-						<h3 class="hndle"><span>Display text</span></h3>
+						<h3 class="hndle"><span><?php _e('Display text', 'wp-useragent'); ?></span></h3>
 						<div class="inside">
-							<p class="description">You can set the text to be displayed between the Web Browser and the Operating System using the following options.</p>
+							<p class="description"><?php _e('You can set the text to be displayed between the Web Browser and the Operating System using the following options.', 'wp-useragent'); ?></p>
 
 							<table class="form-table">
 								<tbody>
 									<tr>
-										<th>Word for <code>Using</code>:</th>
+										<th><?php _e('Word for', 'wp-useragent'); ?> <code><?php _e('Using', 'wp-useragent'); ?></code>:</th>
 										<td>
 											<input type="text" id="wpua_text_using" name="wpua_text_using" value="<?php echo $wpua_text_using; ?>" />
 										</td>
 									</tr>
 									<tr>
-										<th>Word for <code>on</code>:</th>
+										<th><?php _e('Word for', 'wp-useragent'); ?> <code><?php _e('on', 'wp-useragent'); ?></code>:</th>
 										<td>
 											<input type="text" id="wpua_text_on" name="wpua_text_on" value="<?php echo $wpua_text_on; ?>" />
 										</td>
 									</tr>
 									<tr>
-										<th>
-											Word for <code>via</code>:<br />
-										</th>
+										<th><?php _e('Word for', 'wp-useragent'); ?> <code><?php _e('via', 'wp-useragent'); ?></code>:</th>
 										<td>
 											<input type="text" id="wpua_text_via" name="wpua_text_via" value="<?php echo $wpua_text_via; ?>" />
-											<p class="description">Displayed for Trackbacks and Pingbacks. Default value is empty.</p>
+											<p class="description"><?php _e('Displayed for Trackbacks and Pingbacks. Default value is empty.', 'wp-useragent'); ?></p>
 										</td>
 									</tr>
 									<tr>
-										<th>Use links on text:</th>
+										<th><?php _e('Use links on text', 'wp-useragent'); ?>:</th>
 										<td>
 											<select id="wpua_text_links" name="wpua_text_links">
-												<option value="true" <?php if ($wpua_text_links !== 'false') echo 'selected="selected"'; ?>>Yes</option>
-												<option value="false" <?php if ($wpua_text_links === 'false') echo 'selected="selected"'; ?>>No</option>
+												<option value="true" <?php if ($wpua_text_links !== 'false') echo 'selected="selected"'; ?>><?php _e('Yes', 'wp-useragent'); ?></option>
+												<option value="false" <?php if ($wpua_text_links === 'false') echo 'selected="selected"'; ?>><?php _e('No', 'wp-useragent'); ?></option>
 											</select>
 										</td>
 									</tr>
 									<tr>
-										<th>Display complete User-Agent:</th>
+										<th><?php _e('Display complete User-Agent', 'wp-useragent'); ?>:</th>
 										<td>
 											<select id="wpua_show_full_ua" name="wpua_show_full_ua">
-												<option value="true" <?php if ($wpua_show_full_ua === 'true') echo 'selected="selected"'; ?>>Yes</option>
-												<option value="false" <?php if ($wpua_show_full_ua !== 'true') echo 'selected="selected"'; ?>>No</option>
+												<option value="true" <?php if ($wpua_show_full_ua === 'true') echo 'selected="selected"'; ?>><?php _e('Yes', 'wp-useragent'); ?></option>
+												<option value="false" <?php if ($wpua_show_full_ua !== 'true') echo 'selected="selected"'; ?>><?php _e('No', 'wp-useragent'); ?></option>
 											</select>
 										</td>
 									</tr>
 									<tr>
-										<th>Hide Unknown Useragents:</th>
+										<th><?php _e('Hide Unknown Useragents', 'wp-useragent'); ?>:</th>
 										<td>
 											<select id="wpua_hide_unknown_ua" name="wpua_hide_unknown_ua">
-												<option value="true" <?php if ($wpua_hide_unknown_ua === 'true') echo 'selected="selected"'; ?>>Yes</option>
-												<option value="false" <?php if ($wpua_hide_unknown_ua !== 'true') echo 'selected="selected"'; ?>>No</option>
+												<option value="true" <?php if ($wpua_hide_unknown_ua === 'true') echo 'selected="selected"'; ?>><?php _e('Yes', 'wp-useragent'); ?></option>
+												<option value="false" <?php if ($wpua_hide_unknown_ua !== 'true') echo 'selected="selected"'; ?>><?php _e('No', 'wp-useragent'); ?></option>
 											</select>
 										</td>
 									</tr>
@@ -334,30 +331,30 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 					<!-- Display location -->
 					<div class="postbox">
 						<button type="button" class="handlediv button-link" aria-expanded="true">
-							<span class="screen-reader-text">Toggle panel: Display location</span><span class="toggle-indicator" aria-hidden="true"></span>
+							<span class="screen-reader-text"><?php _e('Toggle panel', 'wp-useragent'); ?>: <?php _e('Display location', 'wp-useragent'); ?></span><span class="toggle-indicator" aria-hidden="true"></span>
 						</button>
-						<h3 class="hndle"><span>Display location</span></h3>
+						<h3 class="hndle"><span><?php _e('Display location', 'wp-useragent'); ?></span></h3>
 						<div class="inside">
-							<p class="description">You can change the location that the User Agent output will appear (explanation below).</p>
+							<p class="description"><?php _e('You can change the location that the User Agent output will appear (select \'Custom (Advanced)\' for further explanation).', 'wp-useragent'); ?></p>
 
 							<table class="form-table">
 								<tbody>
 									<tr>
-										<th>Admin Section Only:</th>
+										<th><?php _e('Admin Section Only', 'wp-useragent'); ?>:</th>
 										<td>
 											<select id="wpua_admin_only" name="wpua_admin_only">
-												<option value="true" <?php if ($wpua_admin_only === 'true') echo 'selected="selected"'; ?>>Yes</option>
-												<option value="false" <?php if ($wpua_admin_only !== 'true') echo 'selected="selected"'; ?>>No</option>
+												<option value="true" <?php if ($wpua_admin_only === 'true') echo 'selected="selected"'; ?>><?php _e('Yes', 'wp-useragent'); ?></option>
+												<option value="false" <?php if ($wpua_admin_only !== 'true') echo 'selected="selected"'; ?>><?php _e('No', 'wp-useragent'); ?></option>
 											</select>
 										</td>
 									</tr>
 									<tr>
-										<th>UserAgent Output Location:</th>
+										<th><?php _e('UserAgent Output Location', 'wp-useragent'); ?>:</th>
 										<td>
 											<select id="wpua_output_location" name="wpua_output_location">
-												<option value="before" <?php if ($wpua_output_location === 'before') echo 'selected="selected"'; ?>>Before comment text</option>
-												<option value="after" <?php if ($wpua_output_location === 'after') echo 'selected="selected"'; ?>>After comment text</option>
-												<option value="custom" <?php if ($wpua_output_location === 'custom') echo 'selected="selected"'; ?>>Custom (Advanced)</option>
+												<option value="before" <?php if ($wpua_output_location === 'before') echo 'selected="selected"'; ?>><?php _e('Before comment text', 'wp-useragent'); ?></option>
+												<option value="after" <?php if ($wpua_output_location === 'after') echo 'selected="selected"'; ?>><?php _e('After comment text', 'wp-useragent'); ?></option>
+												<option value="custom" <?php if ($wpua_output_location === 'custom') echo 'selected="selected"'; ?>><?php _e('Custom (Advanced)', 'wp-useragent'); ?></option>
 											</select>
 										</td>
 									</tr>
@@ -369,9 +366,9 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 					<!-- Comment Preview Box -->
 					<div class="postbox">
 						<button type="button" class="handlediv button-link" aria-expanded="true">
-							<span class="screen-reader-text">Toggle panel: Comment Preview</span><span class="toggle-indicator" aria-hidden="true"></span>
+							<span class="screen-reader-text"><?php _e('Toggle panel', 'wp-useragent'); ?>: <?php _e('Comment Preview', 'wp-useragent'); ?></span><span class="toggle-indicator" aria-hidden="true"></span>
 						</button>
-						<h3 class="hndle"><span>Comment Preview</span></h3>
+						<h3 class="hndle"><span><?php _e('Comment Preview', 'wp-useragent'); ?></span></h3>
 						<div class="inside">
 							<table class="form-table">
 								<tbody>
@@ -387,44 +384,42 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 												<div id="wpua_content_top"></div><div id="wpua_string_top"></div>
 
 												<div>
-													This preview is intended to give you a general idea of how comments will appear with your current settings and is updated as you make changes.
+													<?php _e('This preview is intended to give you a general idea of how comments will appear with your current settings and is updated as you make changes.', 'wp-useragent'); ?>
 													<br /><br />
-													If you're happy with the changes that you've made, then make sure that you click the &quot;Save Changes&quot; button below.
+													<?php _e('If you\'re happy with the changes that you\'ve made, then make sure that you click the &quot;Save Changes&quot; button below.', 'wp-useragent'); ?>
 												</div>
 
 												<div id="wpua_content_bottom"></div><div id="wpua_string_bottom"></div>
 											</div>
 
 											<div id="wpua_output_custom_location" style="display:none;">
-												<strong>Custom Output Usage:</strong> There are 3 options available to display the commenter's <em>browser</em> and <em>operating system</em>. The default option is &quot;Before comment text&quot;.<br /><br />
+												<strong><?php _e('Custom Output Usage', 'wp-useragent'); ?>:</strong> <?php _e('There are 3 options available to display the commenter\'s browser and operating system. The default option is', 'wp-useragent'); ?>: '<?php _e('Before comment text', 'wp-useragent'); ?>'<br /><br />
 												<ol>
 													<li>
 														<p class="description">
-															<strong>Before comment text</strong><br />
-															Web browser and operating system details appear before comment text.
+															<strong><?php _e('Before comment text', 'wp-useragent'); ?></strong><br />
+															<?php _e('Web browser and operating system details appear before comment text.', 'wp-useragent'); ?>
 														</p>
 													</li>
 													<li>
 														<p class="description">
-															<strong>After comment text</strong><br />
-															Web browser and operating system details appear after comment text.
+															<strong><?php _e('After comment text', 'wp-useragent'); ?></strong><br />
+															<?php _e('Web browser and operating system details appear after comment text.', 'wp-useragent'); ?>
 														</p>
 													</li>
 													<li>
 														<p class="description">
-															<strong>Custom (Advanced)</strong><br />
-															You can specify the location using the wpua_custom_output() function
-															inside the comments loop in your template (generally in the &quot;<em>comments.php</em>&quot; template file).<br /><br />
+															<strong><?php _e('Custom (Advanced)', 'wp-useragent'); ?></strong><br />
+															<?php _e('You can specify the location using the wpua_custom_output() function inside the comments loop in your template (generally in the \'comments.php\' template file).', 'wp-useragent'); ?><br /><br />
 														</p>
-														<em>Example:</em><br />
+														<em><?php _e('Example', 'wp-useragent'); ?>:</em><br />
 														<p style="padding-left:20px;">
 															<code style="display:block;">
 																&lt;?php foreach ($comments as $comment) : ?&gt;<br />
-																&lt;cite&gt;&lt;?php comment_author_link() ?&gt;&lt;/cite&gt; <span style="background-color:#fff;"><strong>&lt;?php wpua_custom_output(); ?&gt;</strong></span> says:&lt;br /&gt;<br />
+																&lt;cite&gt;&lt;?php comment_author_link() ?&gt;&lt;/cite&gt; <span style="background-color:#fff;"><strong>&lt;?php wpua_custom_output(); ?&gt;</strong></span> <?php _e('says', 'wp-useragent'); ?>:&lt;br /&gt;<br />
 																&lt;?php comment_text() ?&gt;
 															</code><br />
-															<p class="description">CAUTION: If you select "Custom" and don't use <code><span style="background-color:#fff;"><strong>&lt;?php wpua_custom_output(); ?&gt;</strong></span></code> in your template,
-															the browser and operating system details will not be displayed. With this option, they are only displayed where and when this function is called.</p>
+															<p class="description"><?php _e('CAUTION: If you select \'Custom (Advanced)\' and don\'t use the custom function call in your template, the browser and operating system details will not be displayed. With this option, they are only displayed where and when this function is called.', 'wp-useragent'); ?></p>
 														</p>
 													</li>
 												</ol>
@@ -439,21 +434,28 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 					<!-- Help Box -->
 					<div class="postbox">
 						<button type="button" class="handlediv button-link" aria-expanded="true">
-							<span class="screen-reader-text">Toggle panel: Help</span><span class="toggle-indicator" aria-hidden="true"></span>
+							<span class="screen-reader-text"><?php _e('Toggle panel', 'wp-useragent'); ?>: <?php _e('Help', 'wp-useragent'); ?></span><span class="toggle-indicator" aria-hidden="true"></span>
 						</button>
-						<h3 class="hndle"><span>Help</span></h3>
+						<h3 class="hndle"><span><?php _e('Help', 'wp-useragent'); ?></span></h3>
 						<div class="inside">
-							<p>A simple User-Agent detection plugin that lets you easily insert icons and/or textual web browser and operating system details with each comment.</p>
+							<p><?php _e('A simple User-Agent detection plugin that lets you easily insert icons and/or textual web browser and operating system details with each comment.', 'wp-useragent'); ?></p>
+
+							<p>
+								<a href="https://www.kyleabaker.com/goodies/coding/wp-useragent/" target="_blank" class="button"><?php _e('Plugin Homepage', 'wp-useragent'); ?></a>
+								<a href="https://wordpress.org/support/plugin/wp-useragent" target="_blank" class="button"><?php _e('Support', 'wp-useragent'); ?></a>
+								<a href="https://wordpress.org/plugins/wp-useragent/changelog/" target="_blank" class="button"><?php _e('Changelog', 'wp-useragent'); ?></a>
+								<a href="https://translate.wordpress.org/projects/wp-plugins/wp-useragent" target="_blank" class="button"><?php _e('Translate', 'wp-useragent'); ?></a>
+							</p>
 
 							<table class="form-table">
 								<tbody>
 									<tr>
 										<td>
 											<p>
-												If you have <em>any</em> problems, questions, comments or suggestions regarding <a href="https://www.kyleabaker.com/goodies/coding/wp-useragent/">WP-UserAgent</a> please don't hesitate to contact me.<br />
-												<strong>Author:</strong> Kyle Baker (kyleabaker) - <a href="http://twitter.com/kyleabaker">Twitter</a><br />
-												<strong>Plugin Homepage:</strong> <a href="https://www.kyleabaker.com/goodies/coding/wp-useragent/">https://www.kyleabaker.com/goodies/coding/wp-useragent/</a><br />
-												Help me afford the cost of maintaining this plugin and the work that goes into it! <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=kyleabaker@gmail.com&item_name=Wordpress%20Plugin%20(WP-UserAgent)&no_shipping=1&no_note=1&tax=0&currency_code=USD&bn=PP%2dDonationsBF&charset=UTF%2d8&lc=US" target="_new"><img src="https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif" name="submit" alt="Donate to Kyle Baker (kyleabaker.com) for this plugin via PayPal" title="Donate to Kyle Baker (kyleabaker.com) for this plugin via PayPal" style="float:right" /></a>
+												<?php _e('If you have any problems, questions, comments or suggestions regarding WP-UserAgent please don\'t hesitate to contact me.', 'wp-useragent'); ?><br />
+												<strong><?php _e('Author', 'wp-useragent'); ?>:</strong> Kyle Baker (kyleabaker) - <a href="http://twitter.com/kyleabaker">Twitter</a><br />
+												<strong><?php _e('Plugin Homepage', 'wp-useragent'); ?>:</strong> <a href="https://www.kyleabaker.com/goodies/coding/wp-useragent/">https://www.kyleabaker.com/goodies/coding/wp-useragent/</a><br />
+												<?php _e('Help me afford the cost of maintaining this plugin and the work that goes into it!', 'wp-useragent'); ?> <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=3S4Q4FH7BH9EG&item_name=Wordpress%20Plugin%20(WP-UserAgent)&no_shipping=1&no_note=1&tax=0&currency_code=USD&bn=PP%2dDonationsBF&charset=UTF%2d8&lc=US" target="_new"><img src="https://www.paypal.com/en_US/i/btn/btn_donate_SM.gif" name="submit" alt="<?php _e('Donate to Kyle Baker (kyleabaker.com) for this plugin via PayPal', 'wp-useragent'); ?>" title="<?php _e('Donate to Kyle Baker (kyleabaker.com) for this plugin via PayPal', 'wp-useragent'); ?>" style="float:right" /></a>
 											</p>
 										</td>
 									</tr>
@@ -465,8 +467,8 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 					<input type="hidden" name="action" value="update" />
 					<input type="hidden" name="page_options" value="wpua_doctype, wpua_icon_size, wpua_show_text_icons, wpua_icon_style, wpua_icon_style_input, wpua_text_using, wpua_text_on, wpua_text_via, wpua_text_links, wpua_show_full_ua, wpua_hide_unknown_ua, wpua_admin_only, wpua_output_location" />
 
-					<input type="button" name="Reset" class="button-primary reset" value="<?php _e('Reset Defaults'); ?>" />
-					<input type="submit" name="Submit" class="button-primary" value="<?php _e('Save Changes'); ?>" />
+					<input type="button" name="Reset" class="button-primary reset" value="<?php _e('Reset Defaults', 'wp-useragent'); ?>" />
+					<input type="submit" name="Submit" class="button-primary" value="<?php _e('Save Changes', 'wp-useragent'); ?>" />
 				</div>
 			</div>
 		</div>
@@ -583,7 +585,7 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 				function resetDefaultsPrompt(e) {
 					"use strict";
 					e.preventDefault();
-					var reset = confirm("WP-UserAgent: Are you sure you want to reset all defaults?");
+					var reset = confirm("WP-UserAgent: <?php _e('Are you sure you want to reset all defaults?', 'wp-useragent'); ?>");
 					if (reset === true) {
 						$wpua_doctype.val('html');
 						$wpua_icon_size.val('16');

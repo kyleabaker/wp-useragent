@@ -1,14 +1,15 @@
 <?php
 /*
-Plugin Name: WP-UserAgent
-Plugin URI: https://www.kyleabaker.com/goodies/coding/wp-useragent/
-Description: A simple User-Agent detection plugin that lets you easily insert icons and/or textual web browser and operating system details with each comment.
-Version: 1.0.10
-Author: Kyle Baker
-Author URI: https://www.kyleabaker.com/
-//Author: Fernando Briano
-//Author URI: http://picandocodigo.net
-*/
+ * Plugin Name: WP-UserAgent
+ * Plugin URI: https://www.kyleabaker.com/goodies/coding/wp-useragent/
+ * Description: A simple User-Agent detection plugin that lets you easily insert icons and/or textual web browser and operating system details with each comment.
+ * Version: 1.0.11
+ * Author: Kyle Baker
+ * Author URI: https://www.kyleabaker.com/
+ * Text Domain: wp-useragent
+ * //Author: Fernando Briano
+ * //Author URI: http://picandocodigo.net
+ */
 
 /* Copyright 2008-2016  Kyle Baker  (email: kyleabaker@gmail.com)
 	//Copyright 2008  Fernando Briano  (email : transformers.es@gmail.com)

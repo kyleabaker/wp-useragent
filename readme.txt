@@ -1,10 +1,10 @@
 === WP-UserAgent ===
 Contributors: kyleabaker
-Donate Link: https://www.kyleabaker.com/goodies/coding/wp-useragent/
+Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=3S4Q4FH7BH9EG&item_name=Wordpress%20Plugin%20(WP-UserAgent)&no_shipping=1&no_note=1&tax=0&currency_code=USD&bn=PP%2dDonationsBF&charset=UTF%2d8&lc=US
 Tags: useragent, user-agent, user agent, web, browser, web browser, operating system, platform, os, mac, apple, windows, win, linux, phone
 Requires at least: 2.0
 Tested up to: 4.5.2
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 
 == Description ==
 
@@ -38,13 +38,30 @@ Other options include the text to use when displaying the user's web browser and
 
 == Frequently Asked Questions ==
 
-None so far. ;)
+* Why is my Web Browser or Operating System not detected?
 
-If you have any questions, please don't hesitate to ask me! The easiest way to ask me a question, comment or suggest something is to post it in the comments on the [plugin homepage](https://www.kyleabaker.com/goodies/coding/wp-useragent/).
+The most likely answer is that your web browser is not using an identifiable user agent string. If your web browser isn't providing the Browser name or Operating System name in the user agent, then this plugin can't detect. If you think you've found an error with this plugin, please reach out to me in the Support section or leave a comment on the [plugin homepage](https://www.kyleabaker.com/goodies/coding/wp-useragent/).
+
+* Why doesn't this plugin support Nationality flags or IP2Geolocation?
+
+This is a commonly requested feature which I'm currently looking into. At this point in time I do not have an ETA on if/when that functionality will be available.
+
+* How can I help?
+
+You can help in a number of ways:
+
+1. If you find a browser that's not being detected or a bug/issue, report it!
+1. Speak another language? Help me [translate this plugin](https://translate.wordpress.org/projects/wp-plugins/wp-useragent)!
+1. Help me keep the lights on! [Donations are always appreciated](https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=3S4Q4FH7BH9EG&item_name=Wordpress%20Plugin%20(WP-UserAgent)&no_shipping=1&no_note=1&tax=0&currency_code=USD&bn=PP%2dDonationsBF&charset=UTF%2d8&lc=US), large or small!
+
+If you have any other questions, please don't hesitate to ask me! The easiest way to ask me a question, comment or suggest something is to post it in the comments on the [plugin homepage](https://www.kyleabaker.com/goodies/coding/wp-useragent/).
 
 == Screenshots ==
 
-Screenshots are available at the plugin [home page](https://www.kyleabaker.com/goodies/coding/wp-useragent/).
+Screenshots and live examples are also available at the plugin [home page](https://www.kyleabaker.com/goodies/coding/wp-useragent/).
+
+1. Example of web browser and operating system detection displayed by WP-UserAgent
+2. Screenshot of the plugin's Settings page
 
 == Features ==
 
@@ -52,6 +69,7 @@ Screenshots are available at the plugin [home page](https://www.kyleabaker.com/g
 * Shows web browser and operating system icons, names, and a link to their homepages (this will be customizable in future versions).
 * Shows web browser and operating system in the Admin comments management page (unless you're using “custom” option).
 * Customizable, has its own Options Page where you can change the size of the web browser and operating system icons, where you want it to be displayed, and a few other options.
+* Option to only display web browser and operating system info in Admin section
 * Updated frequently to further extend web browser and operating system detection as well as source code improvements.
 * Published under GPLv3
 
@@ -65,6 +83,15 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 
 
 == Changelog ==
+
+= v1.0.11 =
+* Added text domain to enable user contributed language translations (popular request: all options and text for this plugin should now be translatable)!
+* Added quick button/link to translation page (hopefully this encourages more people to contribute!)
+* Ran all the png images through optimization again minimize bandwidth usage (minor filesize improvements on 11 icons)
+* Added plugin icon for a little more flair
+* Added frequently asked questions/answers to readme
+* Added screenshot assets
+
 
 = v1.0.10 =
 * Fix issue with custom output layout ([Support Forum](https://wordpress.org/support/topic/new-div-and-custom-output))
@@ -633,6 +660,15 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 * New web browsers, devices and operating systems are always welcome.
 
 == Upgrade Notice ==
+
+= v1.0.11 =
+* Added text domain to enable user contributed language translations (popular request: all options and text for this plugin should now be translatable)!
+* Added quick button/link to translation page (hopefully this encourages more people to contribute!)
+* Ran all the png images through optimization again minimize bandwidth usage (minor filesize improvements on 11 icons)
+* Added plugin icon for a little more flair
+* Added frequently asked questions/answers to readme
+* Added screenshot assets
+
 
 = v1.0.10 =
 * Fix issue with custom output layout ([Support Forum](https://wordpress.org/support/topic/new-div-and-custom-output))
