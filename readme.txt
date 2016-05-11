@@ -4,7 +4,7 @@ Donate Link: https://www.kyleabaker.com/goodies/coding/wp-useragent/
 Tags: useragent, user-agent, user agent, web, browser, web browser, operating system, platform, os, mac, apple, windows, win, linux, phone
 Requires at least: 2.0
 Tested up to: 4.5.2
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 
 == Description ==
 
@@ -65,6 +65,11 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 
 
 == Changelog ==
+
+= v1.0.10 =
+* Fix issue with custom output layout ([Support Forum](https://wordpress.org/support/topic/new-div-and-custom-output))
+* Updated Windows icons with higher resolution and more accurate replacements
+
 
 = v1.0.9 =
 * Fix Windows Phone 8.1 detection ([Support Forum](https://wordpress.org/support/topic/windows-phone-81-is-being-detected-as-iphone-ios-703?replies=1))
@@ -628,6 +633,11 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 * New web browsers, devices and operating systems are always welcome.
 
 == Upgrade Notice ==
+
+= v1.0.10 =
+* Fix issue with custom output layout ([Support Forum](https://wordpress.org/support/topic/new-div-and-custom-output))
+* Updated Windows icons with higher resolution and more accurate replacements
+
 
 = v1.0.9 =
 * Fix Windows Phone 8.1 detection ([Support Forum](https://wordpress.org/support/topic/windows-phone-81-is-being-detected-as-iphone-ios-703?replies=1))

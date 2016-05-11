@@ -3,7 +3,7 @@
 Plugin Name: WP-UserAgent
 Plugin URI: https://www.kyleabaker.com/goodies/coding/wp-useragent/
 Description: A simple User-Agent detection plugin that lets you easily insert icons and/or textual web browser and operating system details with each comment.
-Version: 1.0.9
+Version: 1.0.10
 Author: Kyle Baker
 Author URI: https://www.kyleabaker.com/
 //Author: Fernando Briano
@@ -160,14 +160,14 @@ function wpua_useragent()
 	// needed and re-apply filter for next comment
 	if ($wpua_output_location === 'before')
 	{
-		wpua_display_useragent();
+		wpua_display_useragent(true);
 		wpua_display_comment();
 		add_filter('comment_text', 'wpua_useragent');
 	}
 	elseif ($wpua_output_location === 'after')
 	{
 		wpua_display_comment();
-		wpua_display_useragent();
+		wpua_display_useragent(true);
 		add_filter('comment_text', 'wpua_useragent');
 	}
 	elseif ($wpua_output_location === 'custom')
@@ -221,7 +221,7 @@ function wpua_custom_output()
 /**
  * Generates html markup for final user agent output
  */
-function wpua_display_useragent()
+function wpua_display_useragent($wpua_wrapper_div = false)
 {
 	global $comment, $wpua_show_text_icons, $wpua_text_using, $wpua_text_on, $wpua_text_via, $wpua_show_full_ua, $wpua_hide_unknown_ua, $wpua_doctype;
 
@@ -273,8 +273,11 @@ function wpua_display_useragent()
 		$wpua_useragent .= "$br<small>".wpua_str_escape($comment->comment_agent)."</small>";
 	}
 
-	// Wrap WP-UserAgent output in div
-	$wpua_useragent = "<div class='wp-useragent'>$wpua_useragent</div>";
+	if ($wpua_wrapper_div === true)
+	{
+		// Wrap WP-UserAgent output in div
+		$wpua_useragent = "<div class='wp-useragent'>$wpua_useragent</div>";
+	}
 
 	// The following conditional will hopefully prevent a problem where
 	// the echo statement will interrupt redirects from the comment page.
