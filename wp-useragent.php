@@ -407,4 +407,12 @@ function wpua_activation()
 	if ( ! add_option( 'wpua_output_location', '', '', 'no' ) ) update_option( 'wpua_output_location', '' );
 }
 
+/**
+ * Load plugin textdomain: wp-useragent
+ */
+add_action( 'plugins_loaded', 'wpua_load_textdomain' );
+function wpua_load_textdomain() {
+  load_plugin_textdomain( 'wp-useragent', false, plugin_basename( dirname( __FILE__ ) ) . '/languages' ); 
+}
+
 ?>
