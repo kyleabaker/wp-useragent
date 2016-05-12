@@ -22,7 +22,9 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 // Detect Console or Mobile Device
 function wpua_detect_device()
 {
-	global $useragent;
+	global $useragent, $wpua_show_version;
+
+	$version = null;
 
 	// Apple
 	if (preg_match('/iPad/i', $useragent))
@@ -32,7 +34,7 @@ function wpua_detect_device()
 
 		if (preg_match('/CPU\ OS\ ([._0-9a-zA-Z]+)/i', $useragent, $regmatch))
 		{
-			$title .= ' iOS '.str_replace('_', '.', $regmatch[1]);
+			$version = 'iOS '.str_replace('_', '.', $regmatch[1]);
 		}
 
 		$code = 'ipad';
@@ -44,7 +46,7 @@ function wpua_detect_device()
 
 		if (preg_match('/iPhone\ OS\ ([._0-9a-zA-Z]+)/i', $useragent, $regmatch))
 		{
-			$title .= ' iOS '.str_replace('_', '.', $regmatch[1]);
+			$version = 'iOS '.str_replace('_', '.', $regmatch[1]);
 		}
 
 		$code = 'iphone';
@@ -56,7 +58,7 @@ function wpua_detect_device()
 
 		if (preg_match('/iPhone\ OS\ ([._0-9a-zA-Z]+)/i', $useragent, $regmatch))
 		{
-			$title .= ' iOS '.str_replace('_', '.', $regmatch[1]);
+			$version = 'iOS '.str_replace('_', '.', $regmatch[1]);
 		}
 
 		$code = 'iphone';
@@ -70,7 +72,7 @@ function wpua_detect_device()
 
 		if (preg_match('/[^M]SIE-([.0-9a-zA-Z]+)\//i', $useragent, $regmatch))
 		{
-			$title .= ' '.$regmatch[1];
+			$version = $regmatch[1];
 		}
 
 		$code = 'benq-siemens';
@@ -84,7 +86,7 @@ function wpua_detect_device()
 
 		if (preg_match('/blackberry([.0-9a-zA-Z]+)\//i', $useragent, $regmatch))
 		{
-			$title .= ' '.$regmatch[1];
+			$version = $regmatch[1];
 		}
 
 		$code = 'blackberry';
@@ -186,7 +188,7 @@ function wpua_detect_device()
 		}
 		elseif (preg_match('/HTC[\ |_|-]?([.0-9a-zA-Z]+)/i', $useragent, $regmatch))
 		{
-			$title .= ' '.$regmatch[1];
+			$title .= ' '.$regmatch[1]; // Matche other HTC product names (possibly versions?)
 		}
 		elseif (preg_match('/HTC([._0-9a-zA-Z]+)/i', $useragent, $regmatch))
 		{
@@ -204,7 +206,7 @@ function wpua_detect_device()
 
 		if (preg_match('/Kindle\/([.0-9a-zA-Z]+)/i', $useragent, $regmatch))
 		{
-			$title .= ' '.$regmatch[1];
+			$version = $regmatch[1];
 		}
 
 		$code = 'kindle';
@@ -218,7 +220,7 @@ function wpua_detect_device()
 
 		if (preg_match('/LG[E]?[\ |-|\/]([.0-9a-zA-Z]+)/i', $useragent, $regmatch))
 		{
-			$title .= ' '.$regmatch[1];
+			$version = $regmatch[1];
 		}
 
 		$code = 'lg';
@@ -230,7 +232,8 @@ function wpua_detect_device()
 		|| preg_match('/WP7/i', $useragent))
 	{
 		$link = 'http://www.microsoft.com/windowsphone/';
-		$title = 'Windows Phone 7';
+		$title = 'Windows Phone';
+		$version = '7';
 		$code = 'wp7';
 	}
 	elseif (preg_match('/Windows Phone OS 8\.1/i', $useragent)
@@ -238,7 +241,8 @@ function wpua_detect_device()
 		|| preg_match('/WP8\.1/i', $useragent))
 	{
 		$link = 'http://www.microsoft.com/windowsphone/';
-		$title = 'Windows Phone 8.1';
+		$title = 'Windows Phone';
+		$version = '8.1';
 		$code = 'wp7';
 	}
 	elseif (preg_match('/Windows Phone OS 8/i', $useragent)
@@ -246,14 +250,16 @@ function wpua_detect_device()
 		|| preg_match('/WP8/i', $useragent))
 	{
 		$link = 'http://www.microsoft.com/windowsphone/';
-		$title = 'Windows Phone 8';
+		$title = 'Windows Phone';
+		$version = '8';
 		$code = 'wp7';
 	}
 	elseif (preg_match('/Windows Phone 10/i', $useragent)
 		|| preg_match('/WP10/i', $useragent))
 	{
 		$link = 'http://www.microsoft.com/windowsphone/';
-		$title = 'Windows Phone 10';
+		$title = 'Windows Phone';
+		$version = '10';
 		$code = 'wp10';
 	}
 	elseif (preg_match('/Xbox/i', $useragent))
@@ -297,11 +303,11 @@ function wpua_detect_device()
 
 		if (preg_match('/MOTO([.0-9a-zA-Z]+)/i', $useragent, $regmatch))
 		{
-			$title .= ' '.$regmatch[1];
+			$version = $regmatch[1];
 		}
 		if (preg_match('/MOT-([.0-9a-zA-Z]+)/i', $useragent, $regmatch))
 		{
-			$title .= ' '.$regmatch[1];
+			$version = $regmatch[1];
 		}
 
 		$code = 'motorola';
@@ -362,7 +368,7 @@ function wpua_detect_device()
 		$link = 'http://www.nokia.com/';
 		$title = 'Nokia';
 		if (preg_match('/Nokia(E|N)?([0-9]+)/i', $useragent, $regmatch))
-			$title .= ' '.$regmatch[1].$regmatch[2];
+			$title .= ' '.$regmatch[1].$regmatch[2]; // Model name
 		$code = 'nokia';
 	}
 	elseif (preg_match('/S(eries)?60/i', $useragent))
@@ -469,7 +475,7 @@ function wpua_detect_device()
 	elseif (preg_match('/SonyEricsson/i', $useragent))
 	{
 		$link = 'http://en.wikipedia.org/wiki/SonyEricsson';
-		$title = 'SonyEricsson';
+		$title = 'Sony Ericsson';
 
 		if (preg_match('/SonyEricsson([.0-9a-zA-Z]+)/i', $useragent, $regmatch))
 		{
@@ -512,6 +518,12 @@ function wpua_detect_device()
 	else
 	{
 		return '';
+	}
+
+	// Append version to title (as long as show version isn't 'off')
+	if (isset($version) && $wpua_show_version !== 'false')
+	{
+		$title .= " $version";
 	}
 
 	return wpua_get_icon_text($link, $title, $code, '/device/');

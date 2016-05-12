@@ -98,6 +98,7 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 			$wpua_text_using       = get_option('wpua_text_using');
 			$wpua_text_on          = get_option('wpua_text_on');
 			$wpua_text_via         = get_option('wpua_text_via');
+			$wpua_show_version     = get_option('wpua_show_version');
 			$wpua_text_links       = get_option('wpua_text_links');
 			$wpua_show_full_ua     = get_option('wpua_show_full_ua');
 			$wpua_hide_unknown_ua  = get_option('wpua_hide_unknown_ua');
@@ -154,6 +155,12 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 				delete_option('ua_admin_only_bool');
 				delete_option('ua_output_location');
 			}
+			// Add new feature option for showing version to db if it didn't previously exist
+			if (empty($wpua_show_version))
+			{
+				$wpua_show_version = 'full';
+				if ( ! add_option( 'wpua_show_version', $wpua_show_version, '', 'no' ) ) update_option( 'wpua_show_version', $wpua_show_version );
+			}
 
 			// Set defaults
 			if (empty($wpua_doctype)) $wpua_doctype = 'html';
@@ -164,6 +171,7 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 			if (empty($wpua_text_using) && is_null($wpua_text_using)) $wpua_text_using = '';
 			if (empty($wpua_text_on) && is_null($wpua_text_on)) $wpua_text_on = '';
 			if (empty($wpua_text_via) && is_null($wpua_text_via)) $wpua_text_via = '';
+			if (empty($wpua_show_version)) $wpua_show_version = 'full';
 			if (empty($wpua_text_links)) $wpua_text_links = 'false';
 			if (empty($wpua_show_full_ua)) $wpua_show_full_ua = 'true';
 			if (empty($wpua_hide_unknown_ua)) $wpua_hide_unknown_ua = 'false';
@@ -294,6 +302,16 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 										<td>
 											<input type="text" id="wpua_text_via" name="wpua_text_via" value="<?php echo $wpua_text_via; ?>" />
 											<p class="description"><?php _e('Displayed for Trackbacks and Pingbacks. Default value is empty.', 'wp-useragent'); ?></p>
+										</td>
+									</tr>
+									<tr>
+										<th><?php _e('Show version numbers', 'wp-useragent'); ?>:</th>
+										<td>
+											<select id="wpua_show_version" name="wpua_show_version">
+												<option value="full" <?php if ($wpua_show_version === 'full') echo 'selected="selected"'; ?>><?php _e('Full', 'wp-useragent'); ?></option>
+												<option value="simple" <?php if ($wpua_show_version === 'simple') echo 'selected="selected"'; ?>><?php _e('Simple', 'wp-useragent'); ?></option>
+												<option value="false" <?php if ($wpua_show_version === 'false') echo 'selected="selected"'; ?>><?php _e('No', 'wp-useragent'); ?></option>
+											</select>
 										</td>
 									</tr>
 									<tr>
@@ -465,7 +483,7 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 					</div>
 
 					<input type="hidden" name="action" value="update" />
-					<input type="hidden" name="page_options" value="wpua_doctype, wpua_icon_size, wpua_show_text_icons, wpua_icon_style, wpua_icon_style_input, wpua_text_using, wpua_text_on, wpua_text_via, wpua_text_links, wpua_show_full_ua, wpua_hide_unknown_ua, wpua_admin_only, wpua_output_location" />
+					<input type="hidden" name="page_options" value="wpua_doctype, wpua_icon_size, wpua_show_text_icons, wpua_icon_style, wpua_icon_style_input, wpua_text_using, wpua_text_on, wpua_text_via, wpua_show_version, wpua_text_links, wpua_show_full_ua, wpua_hide_unknown_ua, wpua_admin_only, wpua_output_location" />
 
 					<input type="button" name="Reset" class="button-primary reset" value="<?php _e('Reset Defaults', 'wp-useragent'); ?>" />
 					<input type="submit" name="Submit" class="button-primary" value="<?php _e('Save Changes', 'wp-useragent'); ?>" />
@@ -500,6 +518,7 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 					$wpua_text_using = $wpua_useragent.find('#wpua_text_using'),
 					$wpua_text_on = $wpua_useragent.find('#wpua_text_on'),
 					$wpua_text_via = $wpua_useragent.find('#wpua_text_via'),
+					$wpua_show_version = $wpua_useragent.find('#wpua_show_version'),
 					$wpua_text_links = $wpua_useragent.find('#wpua_text_links'),
 					$wpua_show_full_ua = $wpua_useragent.find('#wpua_show_full_ua'),
 					$wpua_hide_unknown_ua = $wpua_useragent.find('#wpua_hide_unknown_ua'),
@@ -515,7 +534,7 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 					$wpua_string_top = $wpua_useragent.find('#wpua_string_top'),
 
 				// Element event groups
-					$change = $wpua_useragent.find('#wpua_icon_size,#wpua_show_text_icons,#wpua_text_links,#wpua_show_full_ua,#wpua_hide_unknown_ua,#wpua_output_location'),
+					$change = $wpua_useragent.find('#wpua_icon_size,#wpua_show_text_icons,#wpua_show_version,#wpua_text_links,#wpua_show_full_ua,#wpua_hide_unknown_ua,#wpua_output_location'),
 					$keyup = $wpua_useragent.find('#wpua_icon_style_input,#wpua_text_using,#wpua_text_on,#wpua_text_via');
 
 				// Generate Comment Preview
@@ -524,8 +543,10 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 					var wpua_ua_string = ($wpua_show_full_ua.val() === 'true') ? 'Opera/9.80 (X11; Ubuntu/9.10 x86_64; U; en) Presto/2.2.15 Version/10.00' : '',
 						wpua_text_using = ($wpua_show_text_icons.val() !== 'icons')  ? $wpua_text_using.val()+' ' : '',
 						wpua_text_on = ($wpua_show_text_icons.val() !== 'icons')  ? $wpua_text_on.val()+' ' : '',
-						wpua_browser = ($wpua_show_text_icons.val() !== 'icons' && $wpua_text_links.val() !== 'false')  ? ' <a href="http://www.opera.com/" style="text-decoration:none">Opera 10.00</a> ' : ' Opera 10.00 ',
-						wpua_system = ($wpua_show_text_icons.val() !== 'icons' && $wpua_text_links.val() !== 'false')  ? ' <a href="http://www.ubuntu.com/" style="text-decoration:none">Ubuntu 9.10</a>' : ' Ubuntu 9.10',
+						wpua_browser_text = ($wpua_show_version.val() === 'false')  ? 'Opera' : (($wpua_show_version.val() === 'simple')  ? 'Opera 10' : 'Opera 10.52'),
+						wpua_system_text = ($wpua_show_version.val() === 'false')  ? 'Ubuntu' : (($wpua_show_version.val() === 'simple')  ? 'Ubuntu 9' : 'Ubuntu 9.10'),
+						wpua_browser = ($wpua_show_text_icons.val() !== 'icons' && $wpua_text_links.val() !== 'false')  ? ' <a href="http://www.opera.com/" style="text-decoration:none">'+wpua_browser_text+'</a> ' : ' '+wpua_browser_text+' ',
+						wpua_system = ($wpua_show_text_icons.val() !== 'icons' && $wpua_text_links.val() !== 'false')  ? ' <a href="http://www.ubuntu.com/" style="text-decoration:none">'+wpua_system_text+'</a>' : ' '+wpua_system_text,
 						wpua_content = '';
 
 					// Set content strings

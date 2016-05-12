@@ -84,6 +84,12 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 
 == Changelog ==
 
+= v1.0.12 =
+* Added option to adjust how version numbers are shown: Full (previous appearance, ex. 'Opera 10.52'), Simple (ex. 'Opera 10'), off (ex. 'Opera')
+* Cleaned up web browser version parsing (simplified pretty dramatically)
+* Cleaned up os/device version parsing and architecture parsing (x64)
+
+
 = v1.0.11 =
 * Added text domain to enable user contributed language translations (popular request: all options and text for this plugin should now be translatable)!
 * Added quick button/link to translation page (hopefully this encourages more people to contribute!)
@@ -661,6 +667,12 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 
 == Upgrade Notice ==
 
+= v1.0.12 =
+* Added option to adjust how version numbers are shown: Full (previous appearance, ex. 'Opera 10.52'), Simple (ex. 'Opera 10'), off (ex. 'Opera')
+* Cleaned up web browser version parsing (simplified pretty dramatically)
+* Cleaned up os/device version parsing and architecture parsing (x64)
+
+
 = v1.0.11 =
 * Added text domain to enable user contributed language translations (popular request: all options and text for this plugin should now be translatable)!
 * Added quick button/link to translation page (hopefully this encourages more people to contribute!)
@@ -668,25 +680,3 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 * Added plugin icon for a little more flair
 * Added frequently asked questions/answers to readme
 * Added screenshot assets
-
-
-= v1.0.10 =
-* Fix issue with custom output layout ([Support Forum](https://wordpress.org/support/topic/new-div-and-custom-output))
-* Updated Windows icons with higher resolution and more accurate replacements
-
-
-= v1.0.9 =
-* Fix Windows Phone 8.1 detection ([Support Forum](https://wordpress.org/support/topic/windows-phone-81-is-being-detected-as-iphone-ios-703?replies=1))
-* Fixed Compatibility for the wpDiscuz plugin - WordPress Comments ([Support Thread](https://wordpress.org/support/topic/compatibility-for-the-wpdiscuz-plugin-wordpress-comments?replies=1))
-* WP-UserAgent output is now wrapped by a div with classname "wp-useragent". This should make it much easier for those of you wishing to apply your own CSS to adjust the appearance on your site.
-* Improved settings page with cleaner layout and improved comment preview section.
-* Simplified some option descriptions.
-* Reset default options button now available.
-* Quick links at the top of the page for Plugin Homepage, Support, Changelog and Donate.
-* Removed get_currentuserinfo() call which was deprecated in Wordpress 4.5+
-* Refactored codebase to simplify maintaince of this plugin, general cleanup and reduced duplicate code.
-* DEPRECATED custom output function 'useragent_output_custom()'. Please use 'wpua_custom_output()' instead.
-* Added extra layer of security for escaping user input
-* Updated database schema and migrate settings automatically
-* Updated plugin options to disable autoloading (removes unnecessary memory usage)
-* Added database cleanup on uninstall

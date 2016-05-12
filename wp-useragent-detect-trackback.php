@@ -22,9 +22,9 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 // Detect Trackbacks...
 function wpua_detect_trackback()
 {
-	global $useragent;
+	global $useragent, $wpua_show_version;
 
-	$version = '';
+	$version = null;
 
 	if (preg_match('/Drupal/i', $useragent))
 	{
@@ -129,8 +129,11 @@ function wpua_detect_trackback()
 		$code = 'null';
 	}
 
-	// Append version to title string before processing
-	$title .= " $version";
+	// Append version to title (as long as show version isn't 'off')
+	if (isset($version) && $wpua_show_version === 'full')
+	{
+		$title .= " $version";
+	}
 
 	return wpua_get_icon_text($link, $title, $code, '/trackback/');
 }

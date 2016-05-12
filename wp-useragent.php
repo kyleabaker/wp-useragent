@@ -7,6 +7,7 @@
  * Author: Kyle Baker
  * Author URI: https://www.kyleabaker.com/
  * Text Domain: wp-useragent
+ * Domain Path: /languages/
  * //Author: Fernando Briano
  * //Author URI: http://picandocodigo.net
  */
@@ -61,6 +62,7 @@ $wpua_icon_style_input = get_option('wpua_icon_style_input');
 $wpua_text_using       = get_option('wpua_text_using');
 $wpua_text_on          = get_option('wpua_text_on');
 $wpua_text_via         = get_option('wpua_text_via');
+$wpua_show_version     = get_option('wpua_show_version');
 $wpua_text_links       = get_option('wpua_text_links');
 $wpua_show_full_ua     = get_option('wpua_show_full_ua');
 $wpua_hide_unknown_ua  = get_option('wpua_hide_unknown_ua');
@@ -117,6 +119,12 @@ if (empty($wpua_output_location) && !empty($wpua_old_output_location))
 	delete_option('ua_admin_only_bool');
 	delete_option('ua_output_location');
 }
+// Add new feature option for showing version to db if it didn't previously exist
+if (empty($wpua_show_version))
+{
+	$wpua_show_version = 'full';
+	if ( ! add_option( 'wpua_show_version', $wpua_show_version, '', 'no' ) ) update_option( 'wpua_show_version', $wpua_show_version );
+}
 
 // Set defaults
 if (empty($wpua_doctype)) $wpua_doctype = 'html';
@@ -127,6 +135,7 @@ if (empty($wpua_icon_style_input) && (is_null($wpua_icon_style_input) || $wpua_i
 if (empty($wpua_text_using) && is_null($wpua_text_using)) $wpua_text_using = '';
 if (empty($wpua_text_on) && is_null($wpua_text_on)) $wpua_text_on = '';
 if (empty($wpua_text_via) && is_null($wpua_text_via)) $wpua_text_via = '';
+if (empty($wpua_show_version)) $wpua_show_version = 'full';
 if (empty($wpua_text_links)) $wpua_text_links = 'false';
 if (empty($wpua_show_full_ua)) $wpua_show_full_ua = 'true';
 if (empty($wpua_hide_unknown_ua)) $wpua_hide_unknown_ua = 'false';
@@ -390,6 +399,7 @@ function wpua_activation()
 	if ( ! add_option( 'wpua_text_using', '', '', 'no' ) ) update_option( 'wpua_text_using', '' );
 	if ( ! add_option( 'wpua_text_on', '', '', 'no' ) ) update_option( 'wpua_text_on', '' );
 	if ( ! add_option( 'wpua_text_via', '', '', 'no' ) ) update_option( 'wpua_text_via', '' );
+	if ( ! add_option( 'wpua_show_version', '', '', 'no' ) ) update_option( 'wpua_show_version', '' );
 	if ( ! add_option( 'wpua_text_links', '', '', 'no' ) ) update_option( 'wpua_text_links', '' );
 	if ( ! add_option( 'wpua_show_full_ua', '', '', 'no' ) ) update_option( 'wpua_show_full_ua', '' );
 	if ( ! add_option( 'wpua_hide_unknown_ua', '', '', 'no' ) ) update_option( 'wpua_hide_unknown_ua', '' );
