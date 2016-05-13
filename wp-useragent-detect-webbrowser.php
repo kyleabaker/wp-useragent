@@ -348,6 +348,13 @@ function wpua_detect_webbrowser()
 		$version = wpua_detect_browser_version('CrMo');
 		$code = 'chrome';
 	}
+	elseif (preg_match('/CriOS/i', $useragent))
+	{
+		$link = 'http://www.google.com/chrome';
+		$title = 'Chrome';
+		$version = wpua_detect_browser_version('CriOS');
+		$code = 'chrome';
+	}
 	elseif (preg_match('/Cruz/i', $useragent))
 	{
 		$link = 'http://www.cruzapp.com/';

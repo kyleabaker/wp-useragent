@@ -634,7 +634,7 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 
 				// Event Handlers
 				$change.on('change', preview);
-				$keyup.on('change', preview);
+				$keyup.on('input', preview);
 				$wpua_useragent.find('#wpua_icon_style').on('change', imageClassOrStyle);
 				$wpua_useragent.find('.postbox button.handlediv.button-link').on('click', toggleMetaBox);
 				$wpua_useragent.find('.button-primary.reset').on('click', resetDefaultsPrompt);

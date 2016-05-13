@@ -4,7 +4,7 @@ Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=3S4Q4FH7
 Tags: useragent, user-agent, user agent, web, browser, web browser, operating system, platform, os, mac, apple, windows, win, linux, phone
 Requires at least: 2.0
 Tested up to: 4.5.2
-Stable tag: 1.0.12
+Stable tag: 1.1.0
 
 == Description ==
 
@@ -83,6 +83,11 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 
 
 == Changelog ==
+
+= v1.1.0 =
+* Added detection for Chrome on iOS
+* Minor fix: Adjust live preview as user types into input fields (as opposed to when the user changes focus out of the text field)
+
 
 = v1.0.12 =
 * Added option to adjust how version numbers are shown: Full (previous appearance, ex. 'Opera 10.52'), Simple (ex. 'Opera 10'), off (ex. 'Opera')

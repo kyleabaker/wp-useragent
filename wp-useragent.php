@@ -3,7 +3,7 @@
  * Plugin Name: WP-UserAgent
  * Plugin URI: https://www.kyleabaker.com/goodies/coding/wp-useragent/
  * Description: A simple User-Agent detection plugin that lets you easily insert icons and/or textual web browser and operating system details with each comment.
- * Version: 1.0.12
+ * Version: 1.1.0
  * Author: Kyle Baker
  * Author URI: https://www.kyleabaker.com/
  * Text Domain: wp-useragent
@@ -411,8 +411,9 @@ function wpua_activation()
  * Load plugin textdomain: wp-useragent
  */
 add_action( 'plugins_loaded', 'wpua_load_textdomain' );
-function wpua_load_textdomain() {
-  load_plugin_textdomain( 'wp-useragent', false, plugin_basename( dirname( __FILE__ ) ) . '/languages' ); 
+function wpua_load_textdomain()
+{
+	load_plugin_textdomain( 'wp-useragent', false, plugin_basename( dirname( __FILE__ ) ) . '/languages' ); 
 }
 
 ?>
