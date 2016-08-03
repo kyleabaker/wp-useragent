@@ -3,8 +3,8 @@ Contributors: kyleabaker
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=3S4Q4FH7BH9EG&item_name=Wordpress%20Plugin%20(WP-UserAgent)&no_shipping=1&no_note=1&tax=0&currency_code=USD&bn=PP%2dDonationsBF&charset=UTF%2d8&lc=US
 Tags: useragent, user-agent, user agent, web, browser, web browser, operating system, platform, os, mac, apple, windows, win, linux, phone
 Requires at least: 2.0
-Tested up to: 4.5.2
-Stable tag: 1.1.0
+Tested up to: 4.6
+Stable tag: 1.1.1
 
 == Description ==
 
@@ -83,6 +83,11 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 
 
 == Changelog ==
+
+= v1.1.1 =
+* Added detection for WebView for Android (based on Chromium)
+* Added detection for Min Browser
+
 
 = v1.1.0 =
 * Added detection for Chrome on iOS
@@ -672,16 +677,6 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 
 == Upgrade Notice ==
 
-= v1.0.12 =
-* Added option to adjust how version numbers are shown: Full (previous appearance, ex. 'Opera 10.52'), Simple (ex. 'Opera 10'), off (ex. 'Opera')
-* Cleaned up web browser version parsing (simplified pretty dramatically)
-* Cleaned up os/device version parsing and architecture parsing (x64)
-
-
-= v1.0.11 =
-* Added text domain to enable user contributed language translations (popular request: all options and text for this plugin should now be translatable)!
-* Added quick button/link to translation page (hopefully this encourages more people to contribute!)
-* Ran all the png images through optimization again minimize bandwidth usage (minor filesize improvements on 11 icons)
-* Added plugin icon for a little more flair
-* Added frequently asked questions/answers to readme
-* Added screenshot assets
+= v1.1.1 =
+* Added detection for WebView for Android (based on Chromium)
+* Added detection for Min Browser

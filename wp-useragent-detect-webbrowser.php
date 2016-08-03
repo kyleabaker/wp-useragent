@@ -866,6 +866,13 @@ function wpua_detect_webbrowser()
 		$title = 'Midori';
 		$code = 'midori';
 	}
+	elseif (preg_match('/ min\//i', $useragent))
+	{
+		$link = 'https://github.com/minbrowser/min';
+		$title = 'Min Browser';
+		$version = wpua_detect_browser_version('min');
+		$code = 'min';
+	}
 	elseif (preg_match('/Minefield/i', $useragent))
 	{
 		$link = 'http://www.mozilla.org/projects/minefield/';
@@ -1724,6 +1731,17 @@ function wpua_detect_webbrowser()
 		$title = 'Webrender';
 		$version = '';
 		$code = 'webrender';
+	}
+	elseif (preg_match('/Chrome/i', $useragent)
+		&& preg_match('/Mobile/i', $useragent)
+		&& ( preg_match('/Version/i', $useragent)
+			|| preg_match('/wv/i', $useragent) ))
+	{
+		// https://developer.chrome.com/multidevice/user-agent
+		$link = 'https://developer.chrome.com/multidevice/webview/overview';
+		$title = 'WebView';
+		$version = wpua_detect_browser_version('Version');
+		$code = 'android';
 	}
 	elseif (preg_match('/WeltweitimnetzBrowser/i', $useragent))
 	{
