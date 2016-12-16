@@ -904,11 +904,15 @@ function wpua_detect_webbrowser()
 		$version = wpua_detect_browser_version('MozillaDeveloperPreview');
 		$code = 'firefoxdevpre';
 	}
-	elseif (preg_match('/MQQBrowser/i', $useragent))
+	elseif (preg_match('/MQQBrowser/i', $useragent)
+		|| preg_match('/QQBrowser/i', $useragent))
 	{
 		$link = 'http://browser.qq.com/';
 		$title = 'QQbrowser';
-		$version = '';
+		if (preg_match('/MQQBrowser/i', $useragent))
+		{
+			$version = '';
+		}
 		$code = 'qqbrowser';
 	}
 	elseif (preg_match('/Multi-Browser/i', $useragent))
