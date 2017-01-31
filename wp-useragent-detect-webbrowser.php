@@ -617,7 +617,8 @@ function wpua_detect_webbrowser()
 		$version = wpua_detect_browser_version('WebExplorer');
 		$code = 'ibmwebexplorer';
 	}
-	elseif (preg_match('/IBrowse/i', $useragent))
+	elseif (preg_match('/IBrowse/i', $useragent)
+		&& !preg_match('/MiuiBrowser/i', $useragent))
 	{
 		$link = 'http://www.ibrowse-dev.net/';
 		$title = 'IBrowse';
@@ -890,6 +891,13 @@ function wpua_detect_webbrowser()
 		$link = 'http://www-archive.mozilla.org/projects/minimo/';
 		$title = 'Minimo';
 		$code = 'minimo';
+	}
+	elseif (preg_match('/MiuiBrowser/i', $useragent))
+	{
+		$link = 'https://en.wikipedia.org/wiki/MIUI';
+		$title = 'MIUI Browser';
+		$version = wpua_detect_browser_version('MiuiBrowser');
+		$code = 'miuibrowser';
 	}
 	elseif (preg_match('/Mosaic/i', $useragent))
 	{

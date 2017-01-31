@@ -3,8 +3,8 @@ Contributors: kyleabaker
 Donate Link: https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=3S4Q4FH7BH9EG&item_name=Wordpress%20Plugin%20(WP-UserAgent)&no_shipping=1&no_note=1&tax=0&currency_code=USD&bn=PP%2dDonationsBF&charset=UTF%2d8&lc=US
 Tags: useragent, user-agent, user agent, web, browser, web browser, operating system, platform, os, mac, apple, windows, win, linux, phone
 Requires at least: 2.0
-Tested up to: 4.7
-Stable tag: 1.1.2
+Tested up to: 4.7.2
+Stable tag: 1.1.3
 
 == Description ==
 
@@ -83,6 +83,10 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 
 
 == Changelog ==
+
+= v1.1.3 =
+* Added MIUI Browser detection (props: Shensven)
+
 
 = v1.1.2 =
 * Fixed QQ Browser detection (props: Shensven)
@@ -681,5 +685,5 @@ Some of you may compare this to another well-known plugin named browsersniff. WP
 
 == Upgrade Notice ==
 
-= v1.1.2 =
-* Fixed QQ Browser detection (props: Shensven)
+= v1.1.3 =
+* Added MIUI Browser detection (props: Shensven)

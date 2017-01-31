@@ -3,7 +3,7 @@
  * Plugin Name: WP-UserAgent
  * Plugin URI: https://www.kyleabaker.com/goodies/coding/wp-useragent/
  * Description: A simple User-Agent detection plugin that lets you easily insert icons and/or textual web browser and operating system details with each comment.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Author: Kyle Baker
  * Author URI: https://www.kyleabaker.com/
  * Text Domain: wp-useragent
@@ -12,7 +12,7 @@
  * //Author URI: http://picandocodigo.net
  */
 
-/* Copyright 2008-2016  Kyle Baker  (email: kyleabaker@gmail.com)
+/* Copyright 2008-2017  Kyle Baker  (email: kyleabaker@gmail.com)
 	//Copyright 2008  Fernando Briano  (email : transformers.es@gmail.com)
 
 This program is free software; you can redistribute it and/or modify
