@@ -1753,7 +1753,7 @@ function wpua_detect_webbrowser()
 		$link = 'https://developer.chrome.com/multidevice/webview/overview';
 		$title = 'WebView';
 		$version = wpua_detect_browser_version('Version');
-		$code = 'android';
+		$code = 'android-webkit';
 	}
 	elseif (preg_match('/WeltweitimnetzBrowser/i', $useragent))
 	{
