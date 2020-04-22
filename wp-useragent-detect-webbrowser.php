@@ -1897,6 +1897,37 @@ function wpua_detect_webbrowser()
 		$version = wpua_detect_browser_version('Edge');
 		$code = 'msedge12';
 	}
+	elseif (preg_match('/Edge\//i', $useragent) || preg_match('/Edg\//i', $useragent) || preg_match('/EdgiOS\//i', $useragent) || preg_match('/EdgA\//i', $useragent))
+	{
+		$link = 'https://www.microsoft.com/en-us/edge';
+		$title = 'Microsoft Edge';
+		
+		if (preg_match('/Edge\//i', $useragent))
+		{
+			// Edge (MSIE rebrand and rewrite)
+			$version = wpua_detect_browser_version('Edge');
+			$code = 'edge-1';
+		}
+		else
+		{
+			if (preg_match('/EdgiOS\//i', $useragent))
+			{
+				// Edge for iOS
+				$version = wpua_detect_browser_version('EdgiOS');
+			}
+			elseif (preg_match('/EdgA\//i', $useragent))
+			{
+				// Edge for Android
+				$version = wpua_detect_browser_version('EdgA');
+			}
+			else
+			{
+				// Edge (Chromium)
+				$version = wpua_detect_browser_version('Edg');
+			}
+			$code = 'edge-2';
+		}
+	}
 	elseif (preg_match('/Chrome/i', $useragent))
 	{
 		$link = 'http://google.com/chrome/';
