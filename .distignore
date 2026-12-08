@@ -1,0 +1,44 @@
+# Version control & GitHub automation
+.git
+.gitattributes
+.github
+.gitignore
+.distignore
+
+# WordPress.org directory assets (deployed separately to SVN /assets/)
+.wordpress-org
+
+# GitHub-only documentation & community files
+README.md
+CHANGELOG.md
+CONTRIBUTING.md
+SECURITY.md
+
+# Tests, linting & local dev config
+tests
+bin
+.wp-env.json
+.wp-env.override.json
+phpcs.xml
+phpcs.xml.dist
+phpunit.xml
+phpunit.xml.dist
+phpstan.neon
+phpstan.neon.dist
+.editorconfig
+
+# Dependencies & build artifacts (defensive exclusions)
+composer.json
+composer.lock
+package.json
+package-lock.json
+vendor
+node_modules
+*.zip
+
+# Editor & OS junk
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.log

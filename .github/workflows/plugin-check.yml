@@ -1,0 +1,62 @@
+name: Plugin Check & PHP Compatibility
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    name: PHP ${{ matrix.php-version }} Syntax Lint
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-version: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5', '8.6']
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup PHP ${{ matrix.php-version }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          coverage: none
+
+      - name: Run PHP syntax check
+        run: |
+          find . -path './.git' -prune -o -name '*.php' -print0 | xargs -0 -n1 -P4 php -l
+
+  plugin-check:
+    name: WordPress Plugin Check (PCP)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Run WordPress Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        with:
+          slug: wp-useragent
+          ignore-codes: |
+            trademarked_term
+          exclude-directories: |
+            .git
+            .github
+            .wordpress-org
+          exclude-files: |
+            .distignore
+            .gitignore
+            README.md
+            CHANGELOG.md

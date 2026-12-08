@@ -1,0 +1,39 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Local development & WordPress test environments
+.wp-env.json
+.wp-env.override.json
+*.log
+debug.log
+error_log
+.env
+.env.local
+
+# Build / packaging artifacts (generated locally during testing)
+*.zip
+/build/
+/dist/
+/tmp/
+
+# Optional local tooling caches (in case PHPCS/PHPStan are run locally)
+/vendor/
+/node_modules/
+.phpunit.result.cache
+.phpcs.cache

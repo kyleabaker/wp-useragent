@@ -1,0 +1,66 @@
+name: Deploy to WordPress.org
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    name: Validate & Deploy to WordPress.org SVN
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Verify version parity (Git tag, readme.txt, wp-useragent.php)
+        id: version_check
+        run: |
+          RAW_TAG="${GITHUB_REF_NAME}"
+          CLEAN_VERSION="${RAW_TAG#v}"
+
+          if [[ ! "${CLEAN_VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag '${RAW_TAG}' must follow semver (e.g. v1.1.9 or 1.1.9)."
+            exit 1
+          fi
+
+          README_VERSION=$(grep -iE '^Stable tag:' readme.txt | head -n 1 | sed -E 's/^Stable tag:[[:space:]]*//I' | tr -d '\r[:space:]')
+          PHP_VERSION=$(grep -iE '^[[:space:]\*]*Version:' wp-useragent.php | head -n 1 | sed -E 's/^[[:space:]\*]*Version:[[:space:]]*//I' | tr -d '\r[:space:]')
+
+          echo "Git tag:          ${RAW_TAG}"
+          echo "Normalized SVN:   ${CLEAN_VERSION}"
+          echo "readme.txt:       ${README_VERSION}"
+          echo "wp-useragent.php: ${PHP_VERSION}"
+
+          if [[ "${CLEAN_VERSION}" != "${README_VERSION}" ]]; then
+            echo "::error::Version mismatch: Git tag (${CLEAN_VERSION}) != readme.txt Stable tag (${README_VERSION})."
+            exit 1
+          fi
+
+          if [[ "${CLEAN_VERSION}" != "${PHP_VERSION}" ]]; then
+            echo "::error::Version mismatch: Git tag (${CLEAN_VERSION}) != wp-useragent.php Version (${PHP_VERSION})."
+            exit 1
+          fi
+
+          echo "version=${CLEAN_VERSION}" >> "${GITHUB_OUTPUT}"
+
+      - name: Deploy plugin to WordPress.org SVN
+        id: deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: wp-useragent
+          ASSETS_DIR: .wordpress-org
+          VERSION: ${{ steps.version_check.outputs.version }}
+
+      - name: Attach installable ZIP to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${GITHUB_REF_NAME}" "${{ steps.deploy.outputs.zip-path }}" --clobber

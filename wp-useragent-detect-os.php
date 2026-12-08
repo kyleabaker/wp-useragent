@@ -22,7 +22,8 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 // Detect Operating System
 function wpua_detect_os()
 {
-	global $useragent, $wpua_show_version;
+	global $wpua_useragent, $wpua_show_version;
+	$useragent = is_string( $wpua_useragent ) ? $wpua_useragent : '';
 
 	$version = null;
 

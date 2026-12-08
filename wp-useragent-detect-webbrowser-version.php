@@ -22,14 +22,15 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 // Detect Web Browser versions
 function wpua_detect_browser_version($version_ptr)
 {
-	global $useragent, $wpua_show_version;
+	global $wpua_useragent, $wpua_show_version;
+	$useragent = is_string( $wpua_useragent ) ? $wpua_useragent : '';
 
 	// If show versions option is disabled, return immediately.
 	if ($wpua_show_version === 'false') return '';
 
 	// Grab the browser version if its present
 	preg_match('/'.$version_ptr.'[\ |\/|\:]?([.0-9a-zA-Z]+)/i', $useragent, $regmatch);
-	$version = (is_null($regmatch[1])) ? '' : $regmatch[1] ;
+	$version = isset( $regmatch[1] ) ? $regmatch[1] : '';
 
 	// Only show simple version? If so, only return the major (ex. 10.52 -> 10)
 	if ($wpua_show_version === 'simple' && preg_match('/^([0-9]+)/i', $version, $regmatch))
