@@ -1,0 +1,26 @@
+name: Update WordPress.org Readme & Assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  update-assets:
+    name: Sync Readme & Assets to WordPress.org SVN
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Deploy WordPress.org assets and readme.txt
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: wp-useragent
+          ASSETS_DIR: .wordpress-org
