@@ -52,4 +52,3 @@ delete_site_option('wpua_show_full_ua');
 delete_site_option('wpua_hide_unknown_ua');
 delete_site_option('wpua_admin_only');
 delete_site_option('wpua_output_location');
-?>

@@ -22,7 +22,8 @@ defined( 'ABSPATH' ) or die( 'Cannot access pages directly.' );
 // Detect Web Browsers
 function wpua_detect_webbrowser()
 {
-	global $useragent, $wpua_show_version;
+	global $wpua_useragent, $wpua_show_version;
+	$useragent = is_string( $wpua_useragent ) ? $wpua_useragent : '';
 
 	$version = null;
 
