@@ -12,7 +12,7 @@ All notable changes to **WP-UserAgent** are documented in this file.
 * Prefixed global `$useragent` to `$wpua_useragent` across the main plugin and detection functions, and inlined plugin basename in `plugin_action_links_*` hook registration.
 * Improved PHP 7.4–8.6 compatibility by guarding nullable/non-string `comment_agent` and option values, checking `isset()` before reading regex capture groups in browser version parsing, and removing trailing `?>` closing tags from `wp-useragent.php` and `uninstall.php`.
 * Prevented plugin reactivation from overwriting existing saved options in `wpua_activation()`.
-* Updated plugin header and `readme.txt` metadata (`Requires at least: 6.2`, `Tested up to: 7.1`, `Requires PHP: 7.4`, `License: GPLv3 or later`), added short description, trimmed tags to 5, switched Wikipedia links to HTTPS, fixed `comment_agent` typo, and moved older changelog entries (`0.1`–`v1.1.4`) to `CHANGELOG.md`.
+* Updated plugin header and `readme.txt` metadata (`Requires at least: 6.2`, `Tested up to: 7.2`, `Requires PHP: 7.4`, `License: GPLv3 or later`), added short description, trimmed tags to 5, switched Wikipedia links to HTTPS, fixed `comment_agent` typo, and moved older changelog entries (`0.1`–`v1.1.4`) to `CHANGELOG.md`.
 * Removed legacy `load_plugin_textdomain()` call (WordPress.org auto-loads translations since WP 4.6) and deleted unused `img/wp-useragent-screenshot.png`.
 
 ## v1.1.8
